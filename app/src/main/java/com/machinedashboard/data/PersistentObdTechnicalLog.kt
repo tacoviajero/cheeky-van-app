@@ -2,8 +2,8 @@ package com.machinedashboard.data
 
 import android.content.Context
 import com.machinedashboard.BuildConfig
-import java.io.FileOutputStream
 import java.io.File
+import java.io.FileOutputStream
 import java.io.IOException
 import java.io.OutputStream
 import java.text.SimpleDateFormat
@@ -29,14 +29,16 @@ class PersistentObdTechnicalLog(
     context: Context,
     private val directory: File = File(context.filesDir, "obd-technical-log")
 ) : ObdTechnicalLog {
-    private val preferences = context.getSharedPreferences("obd_technical_log", Context.MODE_PRIVATE)
+    private val preferences = context.getSharedPreferences(\n        "obd_technical_log",\n        Context.MODE_PRIVATE\n    )
     private val queue = ArrayBlockingQueue<String>(512)
     private val wake = Channel<Unit>(Channel.CONFLATED)
     private val lock = Mutex()
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val dropped = AtomicLong()
     private val tracker = FrequencyTracker()
+
     @Volatile private var enabled = preferences.getBoolean("enabled", false)
+
     @Volatile private var failure: String? = null
 
     val isEnabled: Boolean get() = enabled
