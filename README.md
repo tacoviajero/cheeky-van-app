@@ -66,9 +66,10 @@ version control. See [testing](docs/testing.md) and [validation results](docs/va
 For live validation, pair the adapter in Android system settings first.
 The app selects from already-paired devices and requests connection permission
 when needed. The read-only telemetry scope is RPM (`010C`), speed (`010D`), coolant
-temperature (`0105`), and calculated engine load (`0104`), after supported-PID discovery.
-These operations are implemented with an allowlisted transport. Availability on this T5 requires
-hardware validation; generic OBD-II does not guarantee Volkswagen-specific values.
+temperature (`0105`), calculated engine load (`0104`), and five intake and ECU readings
+after supported-PID discovery. RPM and speed take priority, and responses update the
+dashboard as they arrive. See the fixed command list and hardware checks in
+[Bluetooth](docs/bluetooth.md).
 
 ## Architecture and delivery
 

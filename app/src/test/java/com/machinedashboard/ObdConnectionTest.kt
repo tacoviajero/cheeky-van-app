@@ -71,18 +71,21 @@ class ObdConnectionTest {
                 ObdProtocol.reading(ObdCommand.RPM, response)
             )
         }
-        assertThrows(IllegalArgumentException::class.java) { ObdProtocol.supported("4100FFFF") }
+        assertThrows(IllegalArgumentException::class.java) {
+            ObdProtocol.supported(ObdCommand.SUPPORTED, "4100FFFF")
+        }
         assertThrows(IllegalArgumentException::class.java) { ObdProtocol.protocol("A0") }
         val allowed = setOf(
             "ATZ", "ATE0", "ATL0", "ATS0", "ATH0", "ATSP0", "ATDPN",
-            "0100", "010C", "010D", "0105", "0104"
+            "0100", "0120", "0140", "010C", "010D", "0105", "0104",
+            "010B", "010F", "0110", "0133", "0142"
         )
-        assertTrue(ObdCommand.entries.all { it.wire in allowed })
+        assertEquals(allowed, ObdCommand.entries.map { it.wire }.toSet())
     }
 
     @Test
     fun initializesAndPollsSequentialReadOnlyCommands() = runTest {
-        val transport = TestObdTransport(10)
+        val transport = TestObdTransport(10, "18180000")
         val connection = ObdVehicleConnection(factory = { transport })
         val job = backgroundScope.launch { connection.run(ConnectionTarget.TestAdapter) }
         runCurrent()
@@ -95,7 +98,7 @@ class ObdConnectionTest {
         assertEquals(ConnectionPhase.CONNECTED, connection.status.value.phase)
         assertEquals(
             ObdProtocol.initialization + listOf(ObdCommand.SUPPORTED, ObdCommand.PROTOCOL) +
-                ObdProtocol.telemetry,
+                listOf(ObdCommand.RPM, ObdCommand.SPEED, ObdCommand.COOLANT),
             transport.commands
         )
         assertEquals(Reading.Value(1500.0), connection.samples.value?.get(Metric.ENGINE_RPM))
@@ -103,6 +106,38 @@ class ObdConnectionTest {
         job.cancelAndJoin()
         assertNull(connection.samples.value)
         assertEquals(ConnectionPhase.DISCONNECTED, connection.status.value.phase)
+    }
+
+    @Test
+    fun publishesRpmBeforeSlowReadingsAndRotatesThroughAdvertisedSensors() = runTest {
+        val transport = TestObdTransport(10)
+        val connection = ObdVehicleConnection(factory = { transport })
+        val job = backgroundScope.launch { connection.run(ConnectionTarget.TestAdapter) }
+        advanceTimeBy(125)
+        runCurrent()
+        assertEquals(Reading.Value(1500.0), connection.samples.value?.get(Metric.ENGINE_RPM))
+        assertEquals(
+            Reading.Unavailable(UnavailableReason.NO_DATA),
+            connection.samples.value?.get(Metric.AIR_FLOW)
+        )
+        assertEquals(
+            ObdProtocol.initialization + ObdProtocol.discovery +
+                listOf(ObdCommand.PROTOCOL, ObdCommand.RPM),
+            transport.commands
+        )
+        advanceTimeBy(810)
+        runCurrent()
+        val sample = requireNotNull(connection.samples.value)
+        assertEquals(Reading.Value(86.0), sample[Metric.MANIFOLD_PRESSURE])
+        assertEquals(Reading.Value(26.0), sample[Metric.INTAKE_TEMPERATURE])
+        assertEquals(Reading.Value(12.2), sample[Metric.AIR_FLOW])
+        assertEquals(Reading.Value(84.0), sample[Metric.ATMOSPHERIC_PRESSURE])
+        assertEquals(Reading.Value(14.1), sample[Metric.ECU_VOLTAGE])
+        val polls = transport.commands.dropWhile { it != ObdCommand.RPM }
+        assertEquals(7, polls.count { it == ObdCommand.RPM })
+        assertEquals(7, polls.count { it == ObdCommand.SPEED })
+        assertEquals(1, polls.count { it == ObdCommand.ECU_VOLTAGE })
+        job.cancelAndJoin()
     }
 
     @Test

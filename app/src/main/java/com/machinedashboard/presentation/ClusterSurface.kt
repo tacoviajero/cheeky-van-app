@@ -226,10 +226,10 @@ private fun clusterFields(
         } else {
             val metrics = listOf(
                 Triple(Metric.BOOST_PRESSURE, "PRESIÓN TURBO", "bar"),
-                Triple(Metric.MANIFOLD_PRESSURE, "PRESIÓN MÚLTIPLE", "kPa"),
+                Triple(Metric.MANIFOLD_PRESSURE, "PRESIÓN DE ADMISIÓN (MAP)", "kPa"),
                 Triple(Metric.ATMOSPHERIC_PRESSURE, "PRESIÓN ATMOSFÉRICA", "kPa"),
                 Triple(Metric.INTAKE_TEMPERATURE, "TEMPERATURA ADMISIÓN", "°C"),
-                Triple(Metric.AIR_FLOW, "CAUDAL DE AIRE", "g/s"),
+                Triple(Metric.AIR_FLOW, "CAUDAL DE AIRE (MAF)", "g/s"),
                 Triple(Metric.TURBO_RPM, "RPM DEL TURBO", "rpm"),
                 Triple(Metric.REQUESTED_BOOST, "PRESIÓN SOLICITADA", "bar"),
                 Triple(Metric.TURBO_TEMPERATURE, "TEMPERATURA DEL TURBO", "°C"),
@@ -239,7 +239,7 @@ private fun clusterFields(
                 metric(
                     item.first, item.second, item.third, 40f + (i % 3) * 470f,
                     55f + (i / 3) * 170f, 430f, high = 300.0, band = "green",
-                    decimals = if (item.third == "bar") 2 else 0
+                    decimals = if (item.third in listOf("bar", "g/s")) 2 else 0
                 )
             }
         }
@@ -257,12 +257,13 @@ private fun clusterFields(
             40.0, 160.0, "temperature", "Motor y turbo"
         )
         extra(
-            "BATTERY", "VOLTAJE DE BATERÍA", extras?.batteryVoltage, "V", 506f,
-            244f, 206f, 1, band = "battery"
+            "BATTERY", if (extras != null) "VOLTAJE DE BATERÍA" else "VOLTAJE EN ECU",
+            extras?.batteryVoltage ?: (sample?.get(Metric.ECU_VOLTAGE) as? Reading.Value)?.number,
+            "V", 506f, 244f, 206f, 1, band = "battery"
         )
         metric(Metric.ENGINE_LOAD, "CARGA MOTOR", "%", 728f, 244f, 206f, band = "green")
         metric(
-            Metric.MANIFOLD_PRESSURE, "PRESIÓN MÚLTIPLE", "kPa", 28f, 393f, 265f,
+            Metric.MANIFOLD_PRESSURE, "PRESIÓN DE ADMISIÓN (MAP)", "kPa", 28f, 393f, 265f,
             high = 300.0, band = "green", destination = "Motor y turbo"
         )
         extra(

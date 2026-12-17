@@ -4,6 +4,7 @@ import com.machinedashboard.domain.ConnectionError
 import com.machinedashboard.domain.ConnectionPhase
 import com.machinedashboard.domain.ConnectionStatus
 import com.machinedashboard.domain.ConnectionTarget
+import com.machinedashboard.domain.Metric
 import com.machinedashboard.domain.Reading
 import com.machinedashboard.domain.TelemetryOrigin
 import com.machinedashboard.domain.TelemetrySample
@@ -28,7 +29,7 @@ import kotlinx.coroutines.withTimeout
 class ObdVehicleConnection(
     private val factory: (ConnectionTarget) -> ObdTransport,
     private val commandTimeoutMillis: Long = 8000,
-    private val pollIntervalMillis: Long = 1000
+    private val pollIntervalMillis: Long = 100
 ) : VehicleConnection {
     private val mutableStatus = MutableStateFlow(ConnectionStatus())
     private val mutableSamples = MutableStateFlow<TelemetrySample?>(null)
@@ -66,28 +67,52 @@ class ObdVehicleConnection(
             for (command in ObdProtocol.initialization) {
                 ObdProtocol.validateInitialization(command, request(command))
             }
-            val supported = ObdProtocol.supported(request(ObdCommand.SUPPORTED))
+            val supported = mutableSetOf(ObdCommand.SUPPORTED)
+            for (command in ObdProtocol.discovery) {
+                if (command !in supported) break
+                supported += ObdProtocol.supported(command, request(command))
+            }
             val protocol = ObdProtocol.protocol(request(ObdCommand.PROTOCOL))
-            mutableStatus.value = ConnectionStatus(ConnectionPhase.CONNECTED, name, protocol)
-            while (currentCoroutineContext().isActive && !requestedDisconnect) {
-                val readings = ObdProtocol.telemetry.associate { command ->
-                    requireNotNull(command.metric) to if (command in supported) {
-                        ObdProtocol.reading(command, request(command))
+            val priority = ObdProtocol.priorityTelemetry.filter { it in supported }
+            val secondary = ObdProtocol.telemetry.filter { it in supported && it !in priority }
+            val readings = ObdProtocol.telemetry.associateTo(
+                mutableMapOf<Metric, Reading>()
+            ) { command ->
+                requireNotNull(command.metric) to Reading.Unavailable(
+                    if (command in supported) {
+                        UnavailableReason.NO_DATA
                     } else {
-                        Reading.Unavailable(UnavailableReason.UNSUPPORTED)
+                        UnavailableReason.UNSUPPORTED
                     }
-                }
-                if (requestedDisconnect) break
-                val origin = if (target is ConnectionTarget.Bluetooth) {
-                    TelemetryOrigin.VEHICLE
-                } else {
-                    TelemetryOrigin.SIMULATION
-                }
-                mutableSamples.value = TelemetrySample(
-                    origin,
-                    null,
-                    readings
                 )
+            }
+            val origin = if (target is ConnectionTarget.Bluetooth) {
+                TelemetryOrigin.VEHICLE
+            } else {
+                TelemetryOrigin.SIMULATION
+            }
+            fun publish() {
+                if (!requestedDisconnect) {
+                    mutableSamples.value = TelemetrySample(origin, null, readings.toMap())
+                }
+            }
+            suspend fun poll(command: ObdCommand) {
+                val reading = ObdProtocol.reading(command, request(command))
+                readings[requireNotNull(command.metric)] = reading
+                publish()
+            }
+            mutableStatus.value = ConnectionStatus(ConnectionPhase.CONNECTED, name, protocol)
+            publish()
+            var nextSecondary = 0
+            while (currentCoroutineContext().isActive && !requestedDisconnect) {
+                for (command in priority) {
+                    if (requestedDisconnect) break
+                    poll(command)
+                }
+                if (!requestedDisconnect && secondary.isNotEmpty()) {
+                    poll(secondary[nextSecondary])
+                    nextSecondary = (nextSecondary + 1) % secondary.size
+                }
                 delay(pollIntervalMillis)
             }
         } catch (_: TimeoutCancellationException) {

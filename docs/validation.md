@@ -1,5 +1,36 @@
 # Evidencia de validación — fundación y desarrollo local
 
+## Suavizado de la simulación e identificación de MAP y MAF
+
+La simulación interpola RPM y velocidad cada 100 ms entre escenas de un segundo.
+Las tarjetas existentes identifican MAP y MAF por nombre y sigla. Pasaron las
+tres pruebas de simulación, incluida la comprobación de ambos valores a los
+100 ms y el cambio de escenario. La revisión en el Xiaomi queda pendiente.
+
+## Ampliación de lecturas OBD y refresco
+
+Se añadieron MAP, temperatura de admisión, MAF, presión barométrica y voltaje de
+ECU mediante consultas estándar de solo lectura. La app consulta RPM y velocidad
+en cada ronda, alterna una lectura secundaria, publica cada respuesta y espera
+100 ms entre rondas. Antes publicaba al terminar la ronda y esperaba 1 s.
+
+`ObdConnectionTest` pasó 6 casos sin fallos. Con respuestas simuladas de 10 ms,
+la prueba observó RPM antes de recibir las lecturas secundarias, siete consultas
+de RPM y siete de velocidad en menos de un segundo, y los cinco valores
+adicionales decodificados. Queda medir la frecuencia con la T5 y cotejar las
+lecturas nuevas con Car Scanner.
+
+## Primera lectura OBD en la T5 — comprobación manual
+
+El propietario reportó que Cheeky Van App en el Xiaomi mostró conexión con el
+adaptador OBD-II de la T5 y que las RPM se actualizaban en tiempo real. Esto
+confirma la primera lectura real de la ECU observada en el tablero.
+
+La evidencia es el reporte del propietario. La app no conserva un historial de
+sesión y no se registraron valores, protocolo ni revisión del APK en esta prueba.
+Quedan pendientes velocidad, refrigerante, carga, cotejo de valores y reconexión.
+El cierre de noviembre conserva el estado de la validación antes de esta prueba.
+
 ## Estado vigente y cierre documental — 2026-11-19
 
 Revisión en la carpeta original, rama `codex/preserve-local-development`, HEAD
@@ -583,3 +614,23 @@ contours and preserved card alignment. Private captures:
 Original USB stay-awake value 0 was restored and verified. App left open on Inicio.
 Vehicle telemetry remains simulated during this check; solar-event times remain
 demo values pending their separate implementation.
+
+## OBD priority APK installation — 2026-12-15
+
+Exported debug app from `codex/preserve-local-development`, HEAD
+`185579a697ff78b710d1f351eb5a8d3b04559cd4` plus the current local changes:
+MAF, MAP, barometric pressure, intake temperature, ECU voltage and priority
+RPM/speed polling with a 100 ms pause. Local file hashes were captured before
+packaging and verified unchanged afterward. Offline `:app:assembleDebug` passed
+in 36s (37 tasks: 3 executed, 34 up-to-date). Existing ObdConnectionTest XML
+records 6 passed, zero failures/errors/skips; development formatting/lint results
+were reused. Packaged identity and debug signature verified.
+
+Delivery: `app/build/exports/2026-12-15-185579a-obd-priority-debug/`.
+Application SHA-256: `68D243A0F1605B7BA92C5575608B1B5B5C75B538D9C317A359ED39857634AFF5`.
+`delivery.json` records the revision, local source hashes and installation evidence.
+
+ADB initially reported unauthorized. After phone authorization, USB update with
+`install --no-streaming -r` returned Success. MainActivity cold launch returned
+`Status: ok`, TotalTime 1598 ms, and was confirmed as topResumedActivity.
+This verifies installation and launch; T5/adapter readings remain pending.

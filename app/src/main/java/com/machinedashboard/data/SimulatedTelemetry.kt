@@ -93,9 +93,34 @@ class SimulatedTelemetryRepository(
     override val samples = scenarios.flatMapLatest { scenario ->
         flow {
             var step = 0
+            var current = source.sample(scenario, step)
             while (currentCoroutineContext().isActive) {
-                emit(source.sample(scenario, step++))
-                delay(intervalMillis)
+                emit(current)
+                if (scenario == SimulationScenario.ENGINE_STOPPED) {
+                    delay(intervalMillis)
+                    current = source.sample(scenario, ++step)
+                    continue
+                }
+                val next = source.sample(scenario, ++step)
+                var elapsed = 0L
+                while (elapsed < intervalMillis) {
+                    val tick = minOf(100L, intervalMillis - elapsed)
+                    delay(tick)
+                    elapsed += tick
+                    if (elapsed < intervalMillis) {
+                        val fraction = elapsed.toDouble() / intervalMillis
+                        val readings = current.readings.toMutableMap()
+                        for (metric in listOf(Metric.ENGINE_RPM, Metric.SPEED)) {
+                            val start = current[metric] as? Reading.Value ?: continue
+                            val end = next[metric] as? Reading.Value ?: continue
+                            readings[metric] = Reading.Value(
+                                start.number + (end.number - start.number) * fraction
+                            )
+                        }
+                        emit(current.copy(readings = readings))
+                    }
+                }
+                current = next
             }
         }
     }

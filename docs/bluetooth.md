@@ -4,21 +4,37 @@ El botón Bluetooth solicita CONNECT en Android 12+ y lista dispositivos Classic
 emparejados. No realiza descubrimiento. Probar adaptador usa un transporte ELM simulado
 con el mismo coordinador y parser; su indicador PRUEBA identifica los datos ficticios.
 
-La sesión RFCOMM/SPP ejecuta exclusivamente ATZ, ATE0, ATL0, ATS0, ATH0, ATSP0,
-0100 y ATDPN; después consulta solo los PIDs compatibles entre 010C (RPM), 010D
-(velocidad), 0105 (refrigerante) y 0104 (carga). Las demás métricas quedan sin verificar.
+La sesión RFCOMM/SPP usa ATZ, ATE0, ATL0, ATS0, ATH0, ATSP0 y ATDPN. El
+descubrimiento empieza con 0100 y sigue con 0120 y 0140 cuando la ECU anuncia
+el siguiente rango. Solo se consultan lecturas compatibles de esta lista fija:
+
+| Lectura | Consulta | Unidad |
+| --- | --- | --- |
+| RPM | 010C | rpm |
+| Velocidad | 010D | km/h |
+| Refrigerante | 0105 | °C |
+| Carga calculada | 0104 | % |
+| Presión absoluta de admisión (MAP) | 010B | kPa |
+| Temperatura de admisión | 010F | °C |
+| Caudal de aire (MAF) | 0110 | g/s |
+| Presión barométrica | 0133 | kPa |
+| Voltaje en la ECU | 0142 | V |
+
 El socket conecta con límite de 12 segundos; cada respuesta tiene 8 segundos y un
 máximo de 4096 bytes ASCII. Los datos malformados se distinguen de NO DATA y cero.
 Las respuestas idénticas de varias ECU se aceptan; las contradictorias se rechazan.
 
 Desconectar, cambiar de fuente, perder conexión o salir de la actividad limpia las
 lecturas y cierra la sesión. Regresar requiere conexión explícita. Simular pérdida
-permite comprobar ese estado sin vehículo. La cadencia real depende del adaptador;
-el intervalo entre rondas es de un segundo y todavía no se ha medido en la T5.
+permite comprobar ese estado sin vehículo. La app publica cada respuesta al
+recibirla y consulta RPM y velocidad en cada ronda. Alterna una lectura secundaria
+por ronda y mantiene una pausa de 100 ms antes de la siguiente. Las consultas son
+secuenciales. La latencia del adaptador y la ECU determinan la frecuencia real.
 
-Pendiente de hardware: permiso/selección real, enlace RFCOMM, firmware ELM, protocolo
-detectado y valores de los cuatro PIDs en nuestra T5. El catálogo de 201 parámetros
-de Car Scanner ayudará a ampliar sensores, pero no bloquea esta primera conexión.
+El propietario observó la conexión y RPM en vivo en la versión anterior. Queda
+medir la frecuencia de esta versión en la T5 y cotejar los PIDs nuevos con Car
+Scanner. Aceite, presión solicitada y RPM del turbo quedan pendientes de
+identificar y validar sus consultas.
 
 Referencias: [permisos Android](https://developer.android.com/develop/connectivity/bluetooth/bt-permissions),
 [RFCOMM](https://developer.android.com/develop/connectivity/bluetooth/connect-bluetooth-devices),

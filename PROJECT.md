@@ -25,8 +25,9 @@ La evidencia y sus límites se mantienen en [validación](docs/validation.md).
 
 La fundación está cerrada. El incremento posterior está implementado parcialmente
 respecto al producto completo y cuenta con comprobaciones automatizadas y en el
-Xiaomi. La conexión real a la T5 y la adaptación al estéreo definitivo siguen
-pendientes. Las pruebas históricas de la pantalla inicial en vertical y con texto
+Xiaomi. El propietario observó conexión OBD real y RPM en vivo en la T5. Quedan
+pendientes las demás lecturas y la adaptación al estéreo definitivo. Las pruebas
+históricas de la pantalla inicial en vertical y con texto
 al 200 % pertenecen al hito 0; el tablero actual usa exclusivamente horizontal.
 
 ## Coordinación del trabajo
@@ -63,7 +64,7 @@ estéreo definitivo ni del vehículo. Detalle y referencias en `docs/validation.
 | BASE-02 | Hito 0: base sin permisos sensibles; extensiones autorizadas posteriormente. | Base histórica comprobada. Actualmente: Bluetooth emparejado, ubicación COARSE/FINE en primer plano y permiso interno de firma AndroidX; backup/transferencia excluidos. Tres pruebas actuales de manifiesto y comprobación empaquetada aprobadas. |
 | BASE-03 | Compilación y validación reproducibles. | Fundación integrada con CI aprobado. Desarrollo posterior con formato, lint, compilación, APK e instrumentación locales registrados; CI del incremento actual pendiente al publicarlo. |
 | SIM-01 | Fuente de telemetría simulada con procedencia explícita. | Implementada y comprobada con tres pruebas JVM, escenarios y pruebas UI en Xiaomi; cero válido y dato ausente diferenciados. |
-| DASH-01 | RPM, velocidad, carga, refrigerante, aceite y admisión/turbo. | Tablero implementado y revisado en Xiaomi. OBD implementa cuatro lecturas: RPM, velocidad, refrigerante y carga; falta comprobarlas con la T5. Aceite y datos ampliados tienen presentación simulada o ausencia explícita; integración real pendiente. |
+| DASH-01 | RPM, velocidad, carga, refrigerante, aceite y admisión/turbo. | Tablero implementado y revisado en Xiaomi. El propietario observó RPM en vivo en la T5. Velocidad, refrigerante y carga quedan pendientes de comprobar. Aceite y datos ampliados tienen presentación simulada o ausencia explícita; integración real pendiente. |
 | NAV-01 | Inicio, Tablero, Mapa, Diagnóstico y Ajustes; horizontal y tabs inferiores. | Navegación implementada; lanzamiento horizontal, detalles y retorno comprobados en Xiaomi. Mapa y Diagnóstico son estados vacíos. Ajustes permite escenarios, conexión y ubicación. |
 | DASH-02 | Voltaje, acelerador, consumo, correcciones de combustible y combustible restante. | Tarjetas y barras implementadas; datos ampliados simulados o ausentes según escenario. Autonomía y admisión/turbo abren detalles; comprobaciones UI registradas. Cálculos y lecturas reales pendientes. |
 | DASH-03 | Hora, temperatura exterior, dos trips, totales, horas de motor; RPM 0–6.000 y velocidad 0–240. | Instrumentos y escalas implementados y revisados en Xiaomi; velocímetro central ampliado y encabezado estable. Hora del Android; temperatura exterior, contadores y marchas son demostración. Rojo RPM 5.000–6.000 según referencia; umbrales térmicos requieren validación del vehículo. Próximo evento solar probado con horario demo; cálculo por fecha/ubicación pendiente. |
@@ -71,9 +72,9 @@ estéreo definitivo ni del vehículo. Detalle y referencias en `docs/validation.
 | DIAG-01 | Catálogo completo de lecturas de ECU, averías y estados. | Tab con estado vacío. Catálogo concreto de los 201 parámetros observados en Car Scanner y lecturas específicas pendientes de integrar. |
 | GEO-01 | Coordenadas y altitud reales del Android, independientes de OBD/simulación. | Implementado. Tres pruebas JVM de validez/caducidad aprobadas; permiso preciso, coordenadas y altitud observados en Xiaomi durante simulación. Limpieza al salir y retiro tras 60 s inspeccionados en código; revocación, proveedores y estéreo pendientes de comprobación manual. |
 | DATA-01 | Distinguir cero, ausencia, incompatibilidad, malformación y caducidad; aislar fuentes. | Modelos y pruebas JVM de simulación, protocolo y ubicación; UI de sensor ausente y limpieza al desconectar comprobadas con adaptador de prueba. Errores y datos reales requieren hardware. |
-| CON-01 | Elegir adaptador ya emparejado y solicitar permiso de conexión. | Flujo y RFCOMM implementados; inspección de código y controles de prueba en Xiaomi. Permisos reales de Bluetooth, selección y conexión con el adaptador pendientes. |
-| OBD-01 | Descubrir PIDs antes de leer RPM, velocidad, refrigerante y carga. | Parser/coordinador comprobados con transporte simulado. Compatibilidad, unidades y valores en esta T5 pendientes de hardware. |
-| OBD-02 | Lista fija de lectura/configuración segura y entrada acotada. | Implementada e inspeccionada; pruebas de parser/allowlist registradas. Respuestas ambiguas de ECU rechazadas. Sesión real con adaptador pendiente. |
+| CON-01 | Elegir adaptador ya emparejado y solicitar permiso de conexión. | Primera conexión real en Xiaomi observada por el propietario. Queda comprobar denegación y revocación del permiso. |
+| OBD-01 | Descubrir PIDs y leer los nueve parámetros de la [lista OBD](docs/bluetooth.md). | RPM en vivo observadas en la versión anterior. Se añadieron MAP, temperatura de admisión, MAF, presión barométrica y voltaje de ECU. La app publica cada respuesta y prioriza RPM y velocidad. Pendientes el cotejo y la medición del refresco en la T5 con esta versión. |
+| OBD-02 | Lista fija de lectura/configuración segura y entrada acotada. | Implementada e inspeccionada; pruebas de parser/allowlist registradas. Respuestas ambiguas de ECU rechazadas. Primera sesión real con RPM observada por el propietario. |
 | CON-02 | Cancelación, desconexión, cierre de recursos y sesión ligada a actividad visible. | Pruebas JVM de sesión y prueba UI de desconexión con adaptador simulado aprobadas; cierre al salir inspeccionado en código. Revocación, pérdida y reconexión con socket real pendientes. |
 
 ## Alcance posterior y exclusiones
