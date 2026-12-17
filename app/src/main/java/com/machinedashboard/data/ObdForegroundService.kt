@@ -70,10 +70,20 @@ class ObdForegroundService : Service() {
                 }
             }
         } catch (_: SecurityException) {
-            if (selected.liveRequested) session.fail(selected.generation, ConnectionError.PERMISSION)
+            if (selected.liveRequested) {
+                session.fail(
+                    selected.generation,
+                    ConnectionError.PERMISSION
+                )
+            }
             stopSelf(startId)
         } catch (_: IllegalStateException) {
-            if (selected.liveRequested) session.fail(selected.generation, ConnectionError.CONNECTION)
+            if (selected.liveRequested) {
+                session.fail(
+                    selected.generation,
+                    ConnectionError.CONNECTION
+                )
+            }
             stopSelf(startId)
         }
         return START_NOT_STICKY

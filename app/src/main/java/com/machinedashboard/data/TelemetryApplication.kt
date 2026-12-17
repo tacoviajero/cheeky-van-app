@@ -20,6 +20,9 @@ class TelemetryApplication : Application() {
                 )
             }
         })
-        ObdSessionController(connection, CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate))
+        ObdSessionController(
+            connection,
+            CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
+        )
     }
 }

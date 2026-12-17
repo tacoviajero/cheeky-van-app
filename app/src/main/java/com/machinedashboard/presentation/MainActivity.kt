@@ -148,7 +148,9 @@ class MainActivity : ComponentActivity() {
                                         TextButton(onClick = {
                                             adapters = null
                                             if (Build.VERSION.SDK_INT >= 33 &&
-                                                checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) !=
+                                                checkSelfPermission(
+                                                    Manifest.permission.POST_NOTIFICATIONS
+                                                ) !=
                                                 PackageManager.PERMISSION_GRANTED
                                             ) {
                                                 pendingAdapter = adapter
@@ -156,7 +158,9 @@ class MainActivity : ComponentActivity() {
                                                     Manifest.permission.POST_NOTIFICATIONS
                                                 )
                                             } else {
-                                                dashboard.connect(ConnectionTarget.Bluetooth(adapter))
+                                                dashboard.connect(
+                                                    ConnectionTarget.Bluetooth(adapter)
+                                                )
                                             }
                                         }) { Text(adapter.name + " · " + adapter.id.takeLast(5)) }
                                     }
