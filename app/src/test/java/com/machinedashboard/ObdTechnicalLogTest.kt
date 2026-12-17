@@ -5,6 +5,7 @@ import com.machinedashboard.data.ObdTechnicalLog
 import com.machinedashboard.data.ObdVehicleConnection
 import com.machinedashboard.domain.ConnectionTarget
 import com.machinedashboard.transport.TestObdTransport
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.runCurrent
@@ -14,6 +15,7 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
+@OptIn(ExperimentalCoroutinesApi::class)
 class ObdTechnicalLogTest {
     @Test fun frequencyUsesMonotonicIntervalsAndResets() {
         val tracker = FrequencyTracker()
