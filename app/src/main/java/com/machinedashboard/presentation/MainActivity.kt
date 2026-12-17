@@ -33,15 +33,14 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.machinedashboard.R
 import com.machinedashboard.data.DeviceLocationSource
-import com.machinedashboard.data.ObdVehicleConnection
+import com.machinedashboard.data.ObdForegroundService
 import com.machinedashboard.data.PairedBluetoothAdapters
 import com.machinedashboard.data.SimulatedTelemetryRepository
+import com.machinedashboard.data.TelemetryApplication
 import com.machinedashboard.domain.ConnectionTarget
 import com.machinedashboard.domain.PairedAdapter
 import com.machinedashboard.domain.PositionStatus
 import com.machinedashboard.domain.SimulationScenario
-import com.machinedashboard.transport.BluetoothClassicTransport
-import com.machinedashboard.transport.TestObdTransport
 import kotlinx.coroutines.flow.MutableStateFlow
 
 class MainActivity : ComponentActivity() {
@@ -58,8 +57,10 @@ class MainActivity : ComponentActivity() {
             hide(WindowInsetsCompat.Type.systemBars())
         }
         val paired = PairedBluetoothAdapters(this)
-        dashboard =
-            ViewModelProvider(this, DashboardFactory(paired))[DashboardViewModel::class.java]
+        dashboard = ViewModelProvider(
+            this,
+            DashboardFactory(application as TelemetryApplication)
+        )[DashboardViewModel::class.java]
         setContent {
             MaterialTheme(colorScheme = darkColorScheme()) {
                 var adapters by remember { mutableStateOf<List<PairedAdapter>?>(null) }
@@ -84,6 +85,13 @@ class MainActivity : ComponentActivity() {
                                 getString(R.string.bluetooth_permission_denied)
                         }
                     }
+                var pendingAdapter by remember { mutableStateOf<PairedAdapter?>(null) }
+                val notificationPermission = rememberLauncherForActivityResult(
+                    ActivityResultContracts.RequestPermission()
+                ) {
+                    pendingAdapter?.let { dashboard.connect(ConnectionTarget.Bluetooth(it)) }
+                    pendingAdapter = null
+                }
                 val locationPermission = rememberLauncherForActivityResult(
                     ActivityResultContracts.RequestMultiplePermissions()
                 ) { deviceLocation.start() }
@@ -139,7 +147,21 @@ class MainActivity : ComponentActivity() {
                                     adapters.orEmpty().forEach { adapter ->
                                         TextButton(onClick = {
                                             adapters = null
-                                            dashboard.connect(ConnectionTarget.Bluetooth(adapter))
+                                            if (Build.VERSION.SDK_INT >= 33 &&
+                                                checkSelfPermission(
+                                                    Manifest.permission.POST_NOTIFICATIONS
+                                                ) !=
+                                                PackageManager.PERMISSION_GRANTED
+                                            ) {
+                                                pendingAdapter = adapter
+                                                notificationPermission.launch(
+                                                    Manifest.permission.POST_NOTIFICATIONS
+                                                )
+                                            } else {
+                                                dashboard.connect(
+                                                    ConnectionTarget.Bluetooth(adapter)
+                                                )
+                                            }
                                         }) { Text(adapter.name + " · " + adapter.id.takeLast(5)) }
                                     }
                                 }
@@ -164,31 +186,22 @@ class MainActivity : ComponentActivity() {
 
     override fun onStop() {
         if (::deviceLocation.isInitialized) deviceLocation.stop()
-        if (::dashboard.isInitialized) dashboard.disconnect()
         super.onStop()
     }
 }
 
-private class DashboardFactory(private val paired: PairedBluetoothAdapters) :
+private class DashboardFactory(private val app: TelemetryApplication) :
     ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         require(modelClass.isAssignableFrom(DashboardViewModel::class.java))
         val scenarios = MutableStateFlow(SimulationScenario.RUNNING)
 
-        val connection = ObdVehicleConnection(factory = { target ->
-            when (target) {
-                ConnectionTarget.TestAdapter -> TestObdTransport()
-                is ConnectionTarget.Bluetooth -> BluetoothClassicTransport(
-                    paired.adapter,
-                    target.adapter
-                )
-            }
-        })
         @Suppress("UNCHECKED_CAST")
         return DashboardViewModel(
             scenarios,
             SimulatedTelemetryRepository(scenarios),
-            connection
+            app.session,
+            { ObdForegroundService.start(app) }
         ) as T
     }
 }

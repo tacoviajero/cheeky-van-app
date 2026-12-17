@@ -30,4 +30,7 @@
   <string name="connection_vehicle_unavailable">Adaptador disponible, pero la centralita no responde. Comprueba el contacto y vuelve a conectar.</string>
   <string name="connection_timeout">El adaptador tardó demasiado en responder. Vuelve a conectar.</string>
   <string name="active_protocol">Protocolo: %1$s</string>
+  <string name="obd_notification_channel">Conexión OBD</string>
+  <string name="obd_notification_text">Monitor OBD en ejecución · toca para abrir el tablero</string>
+  <string name="obd_retrying">Reintentando automáticamente. Puedes desconectar.</string>
 </resources>

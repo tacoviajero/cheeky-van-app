@@ -35,8 +35,8 @@ manually. Split modules only when boundaries or build performance justify it.
 The first milestone 1 delivery implements immutable telemetry samples, a
 `TelemetryRepository` contract, a simulated `TelemetryDataSource` and a ViewModel
 exposing StateFlow. The activity wires constructors through a lightweight factory.
-Compose collects with lifecycle awareness; polling stops when the screen has no active
-collector. Scenario changes cancel the previous sequence and restart from its first
+Compose collects with lifecycle awareness; demo generation stops without a
+collector, whereas the requested OBD session is independent of UI collection. Scenario changes cancel the previous sequence and restart from its first
 sample. Each sample carries provenance and explicit unavailable reasons. The live source
 uses a connection contract; source changes atomically clear previous values.
 
@@ -53,7 +53,7 @@ The approved horizontal cluster uses Compose for navigation, settings and semant
 interaction targets, with resolution-independent Canvas instruments for Inicio and
 Tablero. Header and lower tabs retain native touch sizing. Optional `ClusterDetails`
 belongs to its telemetry sample; live/fake OBD samples never inherit demonstration
-fuel, gear, trips, GPS or temperatures. No new permissions or storage were introduced.
+fuel, gear, trips, GPS or temperatures. No new storage was introduced in this milestone.
 The fixed landscape manifest requirement is scoped to the owner's head unit; its
 two orientation lint advisories are suppressed only on that activity attribute.
 The body now fills its available viewport: cards and panels distribute horizontally,
@@ -65,8 +65,9 @@ A single coroutine owns sequential requests: RPM and speed each round, one rotat
 Connection state distinguishes disconnected, connecting, initializing, connected,
 and typed failures. Socket I/O runs off the main thread. Cancellation and disconnect
 must close the socket to unblock reads; source disposal and foreground/background
-policy are tested before live use. Initial live sessions stop when the owning visible
-lifecycle ends; resuming requires explicit reconnection until background behavior is defined.
+policy are tested before live use. B-024 uses a single application-scoped session
+controller, activated for real Bluetooth only after a private connectedDevice foreground
+service is promoted. See [ADR 0003](decisions/0003-persistent-obd.md).
 
 The parser treats all response text as untrusted: bounded bytes and lines, strict
 hex lengths, expected mode/PID and payload size, numeric checks, and explicit adapter
@@ -81,4 +82,4 @@ rates are measured on hardware before product commitments.
 
 ## Target architecture (proposal, not implemented)
 
-Transport → typed protocol → verified capability/profile catalog → serialized priority scheduler → timestamped telemetry → UI and asynchronous persistence/diagnostics/export. Keep Android lifecycle separate from acquisition; foreground connected-device service and Room are candidates requiring design approval. Preserve raw technical evidence separately from normalized samples. No interpolation in persistence. Measure actual throughput and queue loss; do not assume ELM or ECU rates. UDS read-only identifiers require verified ECU identity, addressing, units and availability. No arbitrary commands, writes or DTC clearing. See PROJECT.md and BACKLOG.md for scope and acceptance.
+Transport → typed protocol → verified capability/profile catalog → serialized priority scheduler → timestamped telemetry → UI and asynchronous persistence/diagnostics/export. Keep Android lifecycle separate from acquisition; B-024 implements the foreground connected-device service; Room remains a candidate requiring design approval. Preserve raw technical evidence separately from normalized samples. No interpolation in persistence. Measure actual throughput and queue loss; do not assume ELM or ECU rates. UDS read-only identifiers require verified ECU identity, addressing, units and availability. No arbitrary commands, writes or DTC clearing. See PROJECT.md and BACKLOG.md for scope and acceptance.

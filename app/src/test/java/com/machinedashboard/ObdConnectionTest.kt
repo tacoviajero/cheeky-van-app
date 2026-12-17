@@ -1,6 +1,7 @@
 package com.machinedashboard
 
 import androidx.lifecycle.viewModelScope
+import com.machinedashboard.data.ObdSessionController
 import com.machinedashboard.data.ObdVehicleConnection
 import com.machinedashboard.data.SimulatedTelemetryRepository
 import com.machinedashboard.domain.ConnectionError
@@ -201,7 +202,10 @@ class ObdConnectionTest {
         Dispatchers.setMain(StandardTestDispatcher(testScheduler))
         val scenarios = MutableStateFlow(SimulationScenario.RUNNING)
         val connection = ObdVehicleConnection(factory = { TestObdTransport(10) })
-        val vm = DashboardViewModel(scenarios, SimulatedTelemetryRepository(scenarios), connection)
+        val session = ObdSessionController(connection, backgroundScope)
+        val vm = DashboardViewModel(scenarios, SimulatedTelemetryRepository(scenarios), session) {
+            session.activate(it)
+        }
         try {
             val collector = backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) {
                 vm.uiState.collect { }

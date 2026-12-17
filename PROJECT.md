@@ -4,7 +4,7 @@
 
 Instrumentación digital Android, adquisición continua de telemetría, historial y diagnóstico de solo lectura: caja negra del vehículo y tablero visual, optimizados inicialmente para Nessa (Volkswagen Transporter T5.1 2013, 2.0 TDI CAAC, caja manual PAP). La arquitectura deberá admitir perfiles de otros vehículos y adaptadores; un VW gasolina atmosférico es candidato de prueba, sin prometer compatibilidad universal.
 
-Versión comercial 0.1.0. Base funcional integrada mediante PR #13, commit dcbd86a39c1c9be153ebfe9f1842e2bef5677542. PR #14 integra estándares sin cambiar código. La fundación del hito 0 está cerrada. El tablero horizontal, simulación, GPS y nueve PIDs estándar están implementados; no existe todavía caja negra persistente, diagnóstico real ni UDS. La sesión actual termina al salir de la actividad. Ver [arquitectura](docs/architecture.md), [validación](docs/validation.md) y [backlog](docs/BACKLOG.md).
+Versión comercial 0.1.0. Base funcional integrada mediante PR #13, commit dcbd86a39c1c9be153ebfe9f1842e2bef5677542. PR #14 integra estándares sin cambiar código. La fundación del hito 0 está cerrada. El tablero horizontal, simulación, GPS y nueve PIDs estándar están implementados; no existe todavía caja negra persistente, diagnóstico real ni UDS. B-024 propone conservar la sesión OBD real mediante servicio en primer plano, independiente de la actividad. Ver [arquitectura](docs/architecture.md), [validación](docs/validation.md) y [backlog](docs/BACKLOG.md).
 
 Los requisitos aprobados no constituyen autorización automática de implementación. Las propuestas técnicas pendientes se distinguen en el backlog.
 
@@ -51,7 +51,7 @@ Las verificaciones históricas en Xiaomi no certifican la revisión actual ni el
 | ID | Requisito y etapa | Estado y verificación |
 | --- | --- | --- |
 | BASE-01 | Hito 0: pantalla inicial oscura, disponibilidad y aviso de seguridad. | Cerrado y aprobado. Lanzamiento y revisión visual en Xiaomi, ambas orientaciones y texto al 200 %, sobre la pantalla histórica. |
-| BASE-02 | Hito 0: base sin permisos sensibles; extensiones autorizadas posteriormente. | Base histórica comprobada. Actualmente: Bluetooth emparejado, ubicación COARSE/FINE en primer plano y permiso interno de firma AndroidX; backup/transferencia excluidos. Tres pruebas actuales de manifiesto y comprobación empaquetada aprobadas. |
+| BASE-02 | Hito 0: base sin permisos sensibles; extensiones autorizadas posteriormente. | Base histórica comprobada. Actualmente: Bluetooth emparejado, ubicación COARSE/FINE en primer plano y permiso interno de firma AndroidX; B-024 añade permisos acotados de servicio connectedDevice, notificaciones y wake lock; backup/transferencia excluidos. Tres pruebas actuales de manifiesto y comprobación empaquetada aprobadas. |
 | BASE-03 | Compilación y validación reproducibles. | Fundación integrada con CI aprobado. Desarrollo posterior con formato, lint, compilación, APK e instrumentación locales registrados; CI de PR #13 y #14 aprobado. |
 | SIM-01 | Fuente de telemetría simulada con procedencia explícita. | Implementada y comprobada con tres pruebas JVM, escenarios y pruebas UI en Xiaomi; cero válido y dato ausente diferenciados. |
 | DASH-01 | RPM, velocidad, carga, refrigerante, aceite y admisión/turbo. | Tablero implementado y revisado en Xiaomi. El propietario observó RPM en vivo en la T5. Velocidad, refrigerante y carga quedan pendientes de comprobar. Aceite y datos ampliados tienen presentación simulada o ausencia explícita; integración real pendiente. |
@@ -65,12 +65,12 @@ Las verificaciones históricas en Xiaomi no certifican la revisión actual ni el
 | CON-01 | Elegir adaptador ya emparejado y solicitar permiso de conexión. | Primera conexión real en Xiaomi observada por el propietario. Queda comprobar denegación y revocación del permiso. |
 | OBD-01 | Descubrir PIDs y leer los nueve parámetros de la [lista OBD](docs/bluetooth.md). | RPM en vivo observadas en la versión anterior. Se añadieron MAP, temperatura de admisión, MAF, presión barométrica y voltaje de ECU. La app publica cada respuesta y prioriza RPM y velocidad. Pendientes el cotejo y la medición del refresco en la T5 con esta versión. |
 | OBD-02 | Lista fija de lectura/configuración segura y entrada acotada. | Implementada e inspeccionada; pruebas de parser/allowlist registradas. Respuestas ambiguas de ECU rechazadas. Primera sesión real con RPM observada por el propietario. |
-| CON-02 | Cancelación, desconexión, cierre de recursos y sesión ligada a actividad visible. | Pruebas JVM de sesión y prueba UI de desconexión con adaptador simulado aprobadas; cierre al salir inspeccionado en código. Revocación, pérdida y reconexión con socket real pendientes. |
+| CON-02 | Cancelación, desconexión, cierre de recursos y adquisición real independiente de la actividad. | B-024: servicio connectedDevice, reconexión y cancelación explícita; CI y aceptación física pendientes. |
 
 ## Requisitos nuevos aprobados, aún no implementados
 
-- Mantener pantalla activa mientras la app esté visible, sin impedir bloqueo manual. Implementación B-023 propuesta; comprobación física pendiente.
-- Mantener conexión y adquisición independientemente de la pantalla, pestaña o actividad visible hasta desconexión explícita; gestionar pérdida de enlace y recuperación sin fingir continuidad de muestras. Las restricciones del sistema operativo deben quedar visibles.
+- Mantener pantalla activa mientras la app esté visible, sin impedir bloqueo manual. B-023 integrada y CI aprobado; comprobación física pendiente.
+- B-024 implementa conexión y adquisición independientes de la pantalla, pestaña y actividad mientras Android mantiene el proceso. Desconexión explícita o cambio de fuente detienen intentos; la pérdida de enlace borra muestras y recupera la sesión. Validación física pendiente; no se promete continuidad tras force-stop, reinicio del dispositivo o políticas OEM.
 - RPM, velocidad y MAP/boost tienen la misma prioridad máxima; medir frecuencia real por parámetro. Boost relativo en bar = (MAP kPa − BARO kPa)/100, sólo con entradas válidas y vigentes.
 - Objetivo visual 60 FPS independiente de frecuencia OBD; interpolación exclusivamente visual hacia muestras reales, sin inventar datos ni registrar valores interpolados.
 - Caja negra: registrar telemetría real y eventos con tiempo, origen y validez; disponer de historial y evidencia exportable para investigar incidentes. Detalles de implementación y criterios propuestos en backlog.

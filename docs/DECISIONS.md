@@ -16,4 +16,6 @@ Los ADR técnicos existentes conservan su autoridad: [fundación](decisions/0001
 
 | D-009 | 2026-12-16 | Adoptada y verificada localmente (R9.2) | Adoptar 1.2.1: restricción textual obligatoria en todos los handoffs operativos, sin alterar controles técnicos. | [Estándar](https://github.com/tacoviajero/engineering-standards/commit/9e67de499ba8fce98f1625c9e76fa67392223726) |
 
+| D-010 | 2026-12-16 | Aprobada; implementación en revisión | B-024: servicio connectedDevice, propietario único de la sesión en proceso, desconexión desde app/notificación, reintento acotado y wake lock renovable durante sesión real. Sin reinicio automático del proceso ni almacenamiento. | [ADR 0003](decisions/0003-persistent-obd.md) |
+
 Fechas originales desconocidas se conservan como tales. Las decisiones nuevas de producto se registran por instrucción del propietario durante la reconciliación; no constituyen evidencia de ejecución.

@@ -1,6 +1,7 @@
 package com.machinedashboard
 
 import androidx.lifecycle.viewModelScope
+import com.machinedashboard.data.ObdSessionController
 import com.machinedashboard.data.ObdVehicleConnection
 import com.machinedashboard.data.SimulatedTelemetryDataSource
 import com.machinedashboard.data.SimulatedTelemetryRepository
@@ -76,11 +77,16 @@ class SimulationTest {
             override fun sample(scenario: SimulationScenario, step: Int) =
                 source.sample(scenario, step).also { reads++ }
         }
+        val session = ObdSessionController(
+            ObdVehicleConnection(factory = { TestObdTransport(0) }),
+            backgroundScope
+        )
         val vm =
             DashboardViewModel(
                 scenarios,
                 SimulatedTelemetryRepository(scenarios, countingSource),
-                ObdVehicleConnection(factory = { TestObdTransport(0) })
+                session,
+                session::activate
             )
         try {
             val collector = backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) {

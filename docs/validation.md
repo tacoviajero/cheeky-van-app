@@ -650,3 +650,29 @@ This verifies installation and launch; T5/adapter readings remain pending.
 Risk 1. MainActivity sets FLAG_KEEP_SCREEN_ON on its window; Android resumes normal screen timeout when the activity is no longer visible. No permissions, brightness overrides, wake locks or OBD lifecycle changes. Source inspection only; mandatory CI pending. At the next authorized device delivery, set screen timeout to 15 s, verify visible operation for 30 min across tabs, manual lock, normal timeout after leaving the app and restore the original timeout. Physical acceptance remains pending.
 
 R9.2 verified clean local main and the five required documents at 581cd2ec240470ea388168779508cee0a0b9c416; CI run 49980788715 succeeded. Existing R2 evidence retained for unchanged paths.
+
+## B-024 — Persistent OBD acquisition
+
+Risk 3: shared session lifecycle and concurrency. Base: 3097ff732b0af59efa2f40d87f702ec671617610, [B-023 post-merge CI successful](https://github.com/tacoviajero/cheeky-van-app/actions/runs/49985321646); B-023 physical acceptance still pending.
+
+Acceptance: one live attempt, no dependency on UI collectors, retries with cleared
+samples on failure, explicit disconnect/source switch cancels retries and closes
+transport, permission revocation stops retry, stale service generation cannot
+restart a cancelled session. Service private and typed connectedDevice; no new
+ECU commands, location background access, storage or Internet permission.
+
+Proposed JVM regressions: ObdSessionControllerTest, ObdConnectionTest and
+ManifestSecurityTest; mandatory CI format, lint, JVM suite, debug app/test
+assembly and packaged manifest checks. No automated result claimed yet.
+
+Physical acceptance at next authorized installation: parked and ventilated,
+connect Nessa, switch tabs, leave app, manually lock for 5 min, return/recreate
+activity and confirm live session and values; repeat with screen off and Bluetooth
+interruption/ignition cycle, confirm automatic reconnection without stale data.
+Test app and notification disconnect separately, verify no active service, socket,
+retry or wake lock remains; deny notification permission and verify connection
+still works, revoke Bluetooth permission and verify cleanup/no crash. Test
+force-stop separately: no automatic restart expected. Record device/API,
+revision, adapter, actual elapsed time and observations; restore settings.
+No continuous acquisition during lock can be certified until hardware/logging
+evidence is available. No APK delivery or installation authorized by this PR.
