@@ -192,7 +192,9 @@ class ObdVehicleConnection(
             log.event("error", "reason" to "connection")
             fail(name, ConnectionError.CONNECTION)
         } finally {
-            try { transport?.close() } catch (_: Exception) { }
+            try {
+                transport?.close()
+            } catch (_: Exception) { }
             log.event("session_end", "requested" to requestedDisconnect)
             active = null
             mutableSamples.value = null
