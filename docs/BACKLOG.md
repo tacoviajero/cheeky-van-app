@@ -6,8 +6,8 @@ Registrar una tarea no autoriza implementarla. Prioridades propuestas P0 (base y
 | --- | --- | --- |
 | R1–R5 | Cerrado | Preservación, validación, publicación, revisión e integración de PR #13; CI posterior aprobado. |
 | R6 | Cerrado remoto | PR #14 integrada; CI posterior aprobado. |
-| R7 | Propuesta publicada al integrar este cambio | Reconciliar estado funcional, arquitectura, evidencia y alcance con main y decisiones del propietario. |
-| R8 | Propuesta publicada al integrar este cambio | Consolidar decisiones y backlog funcional priorizado, contrastando con código vigente. |
+| R7 | Cerrado remoto | Reconciliar estado funcional, arquitectura, evidencia y alcance con main y decisiones del propietario. |
+| R8 | Cerrado remoto | Consolidar decisiones y backlog funcional priorizado, contrastando con código vigente. |
 | R9 | Pendiente | Reconciliar workspace local sin sobrescribir trabajo ni reescribir historial. |
 | V-001 | Pendiente | Validación física de nueve PIDs, frecuencia, permisos, pérdida/reconexión y estéreo definitivo. |
 | V-002 | Pendiente | Cobertura aislada de corte tras 0120, bloque extendido malformado y publicación temporal secundaria. |
@@ -17,7 +17,7 @@ Registrar una tarea no autoriza implementarla. Prioridades propuestas P0 (base y
 | ID | Prioridad | Estado | Alcance / aceptación |
 | --- | --- | --- | --- |
 | B-001 | P0 | Cerrado remoto / local pendiente | Reconciliación Git; R9 pendiente. |
-| B-002 | P0 | Cerrado remoto / local pendiente | Estándares 1.2.0 integrados; R9 pendiente. |
+| B-002 | P0 | Cerrado remoto / local pendiente | Estándares 1.2.0 integrados; actualización 1.2.1 propuesta; R9 pendiente. |
 | B-003 | P0 | Propuesta | Log técnico OBD: TX/RX, latencia, protocolo, errores, reconexión, frecuencia, exportación asíncrona. |
 | B-004 | P0 | Propuesta | Timestamp por muestra, reloj monotónico, unidad, PID, origen, validez, vehículo/sesión; métricas y pérdidas. |
 | B-005 | P0 | Requisito aprobado | Scheduler secuencial independiente por vencimiento; RPM/velocidad/MAP misma prioridad máxima. Objetivo exploratorio 5–10 Hz por señal, medir hardware; no garantía. No bloquear por PID incompatible. |

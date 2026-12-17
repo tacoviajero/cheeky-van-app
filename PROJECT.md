@@ -10,7 +10,7 @@ Los requisitos aprobados no constituyen autorización automática de implementac
 
 ## Engineering Standards
 
-[Engineering Standards adoptado — 1.2.0](https://github.com/tacoviajero/engineering-standards/commit/30c902980acafe178b9a7c9c4e676b477cf23a9a) (integrado en PR #14; disponibilidad local pendiente de R9).
+[Engineering Standards adoptado — 1.2.1](https://github.com/tacoviajero/engineering-standards/commit/9e67de499ba8fce98f1625c9e76fa67392223726) (efectivo al integrar esta actualización; disponibilidad local pendiente de R9).
 
 Fuentes obligatorias: [AGENTS](AGENTS.md), este documento, [validación](docs/validation.md), [decisiones](docs/DECISIONS.md) y [backlog](docs/BACKLOG.md).
 

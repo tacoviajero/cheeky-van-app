@@ -14,4 +14,6 @@ Los ADR técnicos existentes conservan su autoridad: [fundación](decisions/0001
 | D-007 | 2026-12-16 | Restricción vigente | Sólo lectura y configuración segura; no DTC clear, comandos arbitrarios ni escrituras ECU. | AGENTS.md |
 | D-008 | 2026-12-16 | Propuesta | Foreground service, Room, scheduler independiente, logs separados y UDS por catálogo verificado. Requiere aprobación de diseño/implementación; no confundir con decisiones de producto. | architecture.md; BACKLOG.md |
 
+| D-009 | 2026-12-16 | Aprobada para propuesta | Adoptar 1.2.1: restricción textual obligatoria en todos los handoffs operativos, sin alterar controles técnicos. | [Estándar](https://github.com/tacoviajero/engineering-standards/commit/9e67de499ba8fce98f1625c9e76fa67392223726) |
+
 Fechas originales desconocidas se conservan como tales. Las decisiones nuevas de producto se registran por instrucción del propietario durante la reconciliación; no constituyen evidencia de ejecución.
