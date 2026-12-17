@@ -6,6 +6,8 @@ import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
+import android.net.Uri
+import android.widget.Toast
 import android.view.WindowManager
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -21,6 +23,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -42,6 +45,7 @@ import com.machinedashboard.domain.PairedAdapter
 import com.machinedashboard.domain.PositionStatus
 import com.machinedashboard.domain.SimulationScenario
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
     private lateinit var dashboard: DashboardViewModel
@@ -61,8 +65,27 @@ class MainActivity : ComponentActivity() {
             this,
             DashboardFactory(application as TelemetryApplication)
         )[DashboardViewModel::class.java]
+        val technicalLog = (application as TelemetryApplication).technicalLog
         setContent {
             MaterialTheme(colorScheme = darkColorScheme()) {
+                val uiScope = rememberCoroutineScope()
+                var loggingEnabled by remember { mutableStateOf(technicalLog.isEnabled) }
+                val exportLauncher = rememberLauncherForActivityResult(
+                    ActivityResultContracts.CreateDocument("application/x-ndjson")
+                ) { uri: Uri? ->
+                    if (uri != null) uiScope.launch {
+                        val success = try {
+                            contentResolver.openOutputStream(uri)?.let {
+                                technicalLog.exportTo(it)
+                            } ?: false
+                        } catch (_: Exception) { false }
+                        Toast.makeText(
+                            this@MainActivity,
+                            if (success) "Registro OBD exportado" else "Error al exportar el registro",
+                            Toast.LENGTH_LONG
+                        ).show()
+                    }
+                }
                 var adapters by remember { mutableStateOf<List<PairedAdapter>?>(null) }
                 var problem by remember { mutableStateOf<String?>(null) }
                 fun showPaired() {
@@ -128,7 +151,15 @@ class MainActivity : ComponentActivity() {
                     },
                     onDisconnect = dashboard::disconnect,
                     onDemo = dashboard::showDemo,
-                    onSimulateLoss = dashboard::simulateLoss
+                    onSimulateLoss = dashboard::simulateLoss,
+                    technicalLogEnabled = loggingEnabled,
+                    technicalLogError = technicalLog.storageError,
+                    technicalLogDrops = technicalLog.droppedEvents,
+                    onTechnicalLogEnabled = {
+                        loggingEnabled = it
+                        technicalLog.setEnabled(it)
+                    },
+                    onTechnicalLogExport = { exportLauncher.launch("cheeky-van-obd-log.jsonl") }
                 )
                 if (adapters != null || problem != null) {
                     AlertDialog(
