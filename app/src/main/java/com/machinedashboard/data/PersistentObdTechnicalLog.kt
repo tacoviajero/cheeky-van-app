@@ -161,7 +161,9 @@ class PersistentObdTechnicalLog(
         return format.format(Date())
     }
 
-    companion object { private const val MAX_BYTES = 2L * 1024 * 1024 }
+    companion object {
+        private const val MAX_BYTES = 2L * 1024 * 1024
+    }
 }
 
 internal object JsonlCodec {
