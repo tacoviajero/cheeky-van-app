@@ -4,7 +4,14 @@ Los ADR técnicos existentes conservan su autoridad: [fundación](decisions/0001
 
 | ID | Fecha | Estado | Decisión y motivo | Referencia |
 | --- | --- | --- | --- | --- |
-| D-001 | 2026-12-16 | Aprobada; efectiva al integrar propuesta | Adoptar Engineering Standards 1.2.0 y cuatro roles; sustituye coordinación anterior de tres chats. Centralizar decisiones y comunicación para evitar duplicación. | [Estándar](https://github.com/tacoviajero/engineering-standards/commit/30c902980acafe178b9a7c9c4e676b477cf23a9a) |
+| D-001 | 2026-12-16 | Aprobada e integrada | Adoptar Engineering Standards 1.2.0 y cuatro roles; sustituye coordinación anterior de tres chats. Centralizar decisiones y comunicación para evitar duplicación. | [Estándar](https://github.com/tacoviajero/engineering-standards/commit/30c902980acafe178b9a7c9c4e676b477cf23a9a) |
 | D-002 | 2026-12-16 | Aprobada e integrada | Preservar incremento local mediante PR #13 y merge commit, sin renumerar 0.1.0 ni desplegar. | [PR #13](https://github.com/tacoviajero/cheeky-van-app/pull/13) |
 
-La reconciliación de decisiones funcionales históricas corresponde a R7/R8; no se inventan fechas ni aprobaciones.
+| D-003 | Fecha original no registrada | Aprobada | Caja negra y conexión persistente hasta desconexión explícita; pantalla activa mientras visible. Sustituye sesión ligada a actividad como objetivo, no como estado implementado. | PROJECT.md; B-007, B-023, B-024 |
+| D-004 | Fecha original no registrada | Aprobada | RPM, velocidad y boost con prioridad máxima; boost relativo derivado de MAP/BARO válidos. | B-005, B-006 |
+| D-005 | Fecha original no registrada | Aprobada | Objetivo 60 FPS visual, separado de adquisición real. | B-012 |
+| D-006 | Fecha original no registrada | Aprobada | Extender arquitectura por capacidades a otros VW y adaptadores, conservando Nessa como referencia. Sustituye exclusión absoluta multivehículo. | B-011 |
+| D-007 | 2026-12-16 | Restricción vigente | Sólo lectura y configuración segura; no DTC clear, comandos arbitrarios ni escrituras ECU. | AGENTS.md |
+| D-008 | 2026-12-16 | Propuesta | Foreground service, Room, scheduler independiente, logs separados y UDS por catálogo verificado. Requiere aprobación de diseño/implementación; no confundir con decisiones de producto. | architecture.md; BACKLOG.md |
+
+Fechas originales desconocidas se conservan como tales. Las decisiones nuevas de producto se registran por instrucción del propietario durante la reconciliación; no constituyen evidencia de ejecución.
