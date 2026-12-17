@@ -54,6 +54,9 @@ internal fun ConnectionControls(
                 stringResource(state.connection.phase.label(state.connection.error)),
                 modifier = Modifier.testTag("connection_status")
             )
+            if (state.retrying) {
+                Text(stringResource(R.string.obd_retrying))
+            }
             if (state.connection.adapterName.isNotEmpty()) {
                 Text(state.connection.adapterName, style = MaterialTheme.typography.bodySmall)
             }

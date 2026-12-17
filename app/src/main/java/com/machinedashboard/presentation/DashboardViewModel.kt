@@ -2,57 +2,68 @@ package com.machinedashboard.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.machinedashboard.data.ObdSessionController
+import com.machinedashboard.domain.ConnectionError
 import com.machinedashboard.domain.ConnectionPhase
 import com.machinedashboard.domain.ConnectionStatus
 import com.machinedashboard.domain.ConnectionTarget
 import com.machinedashboard.domain.SimulationScenario
 import com.machinedashboard.domain.TelemetryRepository
 import com.machinedashboard.domain.TelemetrySample
-import com.machinedashboard.domain.VehicleConnection
 import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.map
-import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
-import kotlinx.coroutines.launch
 
 enum class DashboardSource { DEMO, TEST_ADAPTER, BLUETOOTH }
 
 data class DashboardUiState(
     val source: DashboardSource = DashboardSource.DEMO,
     val sample: TelemetrySample? = null,
-    val connection: ConnectionStatus = ConnectionStatus()
+    val connection: ConnectionStatus = ConnectionStatus(),
+    val retrying: Boolean = false
 )
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class DashboardViewModel(
     private val scenarios: MutableStateFlow<SimulationScenario>,
     repository: TelemetryRepository,
-    private val connection: VehicleConnection
+    private val session: ObdSessionController,
+    private val startLiveService: (Long) -> Unit
 ) : ViewModel() {
-    private val source = MutableStateFlow(DashboardSource.DEMO)
-    private var connectionJob: Job? = null
-    val uiState = source.flatMapLatest { mode ->
+    val uiState = session.selection.flatMapLatest { selected ->
+        val mode = when (selected.target) {
+            null -> DashboardSource.DEMO
+            ConnectionTarget.TestAdapter -> DashboardSource.TEST_ADAPTER
+            is ConnectionTarget.Bluetooth -> DashboardSource.BLUETOOTH
+        }
         if (mode == DashboardSource.DEMO) {
             repository.samples.map { DashboardUiState(mode, it) }
         } else {
-            combine(connection.samples, connection.status) { sample, status ->
+            combine(session.samples, session.status) { sample, status ->
+                val displayedStatus = if (selected.requested) {
+                    status
+                } else {
+                    selected.startupError?.let {
+                        ConnectionStatus(ConnectionPhase.ERROR, error = it)
+                    } ?: ConnectionStatus()
+                }
                 DashboardUiState(
                     mode,
                     sample.takeIf {
-                        status.phase == ConnectionPhase.CONNECTED
+                        selected.requested && status.phase == ConnectionPhase.CONNECTED
                     },
-                    status
+                    displayedStatus,
+                    retrying = selected.liveRequested && status.phase == ConnectionPhase.ERROR
                 )
-            }.onStart { emit(DashboardUiState(mode)) }
+            }
         }
     }.stateIn(
         viewModelScope,
-        SharingStarted.WhileSubscribed(stopTimeoutMillis = 0),
+        SharingStarted.WhileSubscribed(stopTimeoutMillis = 0, replayExpirationMillis = 0),
         DashboardUiState()
     )
 
@@ -62,33 +73,29 @@ class DashboardViewModel(
     }
 
     fun connect(target: ConnectionTarget) {
-        val previous = connectionJob
-        previous?.cancel()
-        connection.disconnect()
-        source.value = if (target is ConnectionTarget.Bluetooth) {
-            DashboardSource.BLUETOOTH
+        val generation = session.request(target)
+        if (target is ConnectionTarget.Bluetooth) {
+            try {
+                startLiveService(generation)
+            } catch (_: SecurityException) {
+                session.fail(generation, ConnectionError.PERMISSION)
+            } catch (_: IllegalStateException) {
+                session.fail(generation, ConnectionError.CONNECTION)
+            }
         } else {
-            DashboardSource.TEST_ADAPTER
-        }
-        connectionJob = viewModelScope.launch {
-            previous?.join()
-            connection.run(target)
+            session.activate(generation)
         }
     }
 
-    fun disconnect() {
-        connectionJob?.cancel()
-        connection.disconnect()
-    }
+    fun disconnect() = session.disconnect()
 
-    fun showDemo() {
-        disconnect()
-        source.value = DashboardSource.DEMO
-    }
+    fun showDemo() = session.showDemo()
 
-    fun simulateLoss() = connection.simulateLoss()
+    fun simulateLoss() = session.simulateLoss()
 
     override fun onCleared() {
-        connection.disconnect()
+        if (session.selection.value.target == ConnectionTarget.TestAdapter) {
+            session.showDemo()
+        }
     }
 }

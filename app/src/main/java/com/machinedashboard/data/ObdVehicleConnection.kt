@@ -96,22 +96,37 @@ class ObdVehicleConnection(
                     mutableSamples.value = TelemetrySample(origin, null, readings.toMap())
                 }
             }
-            suspend fun poll(command: ObdCommand) {
+            suspend fun poll(command: ObdCommand): Reading {
                 val reading = ObdProtocol.reading(command, request(command))
                 readings[requireNotNull(command.metric)] = reading
                 publish()
+                return reading
             }
             mutableStatus.value = ConnectionStatus(ConnectionPhase.CONNECTED, name, protocol)
             publish()
             var nextSecondary = 0
+            var emptyRounds = 0
             while (currentCoroutineContext().isActive && !requestedDisconnect) {
+                val round = mutableListOf<Reading>()
                 for (command in priority) {
                     if (requestedDisconnect) break
-                    poll(command)
+                    round += poll(command)
                 }
                 if (!requestedDisconnect && secondary.isNotEmpty()) {
-                    poll(secondary[nextSecondary])
+                    round += poll(secondary[nextSecondary])
                     nextSecondary = (nextSecondary + 1) % secondary.size
+                }
+                // A powered adapter can reply NO DATA after ignition is switched off.
+                // Require a full secondary rotation (at least three rounds) of only NO DATA.
+                if (target is ConnectionTarget.Bluetooth && round.isNotEmpty() &&
+                    round.all { it == Reading.Unavailable(UnavailableReason.NO_DATA) }
+                ) {
+                    emptyRounds++
+                    if (emptyRounds >= maxOf(3, secondary.size)) {
+                        throw ObdException(ConnectionError.VEHICLE_UNAVAILABLE)
+                    }
+                } else {
+                    emptyRounds = 0
                 }
                 delay(pollIntervalMillis)
             }

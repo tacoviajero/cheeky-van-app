@@ -12,6 +12,10 @@ $cheekyVanAllowedPermissions = @{
     'android.permission.BLUETOOTH_CONNECT' = ''
     'android.permission.ACCESS_COARSE_LOCATION' = ''
     'android.permission.ACCESS_FINE_LOCATION' = ''
+    'android.permission.FOREGROUND_SERVICE' = ''
+    'android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE' = ''
+    'android.permission.POST_NOTIFICATIONS' = ''
+    'android.permission.WAKE_LOCK' = ''
 }
 
 $machineDashboardPermissions = $machineDashboardManifest.SelectNodes('/manifest/uses-permission | /manifest/uses-permission-sdk-23')
@@ -45,4 +49,12 @@ if ($machineDashboardApplication.GetAttribute('fullBackupContent', $machineDashb
     throw 'The packaged application must use the verified backup and transfer exclusions.'
 }
 
-Write-Output 'Packaged manifest privacy check passed: only paired Bluetooth, foreground location and the AndroidX internal signature permission are allowed; Android backup is disabled.'
+$obdServices = @($machineDashboardApplication.SelectNodes('service') | Where-Object {
+    $_.GetAttribute('name', $machineDashboardNamespace) -in @('com.machinedashboard.data.ObdForegroundService', '.data.ObdForegroundService')
+})
+if ($obdServices.Count -ne 1 -or
+    $obdServices[0].GetAttribute('exported', $machineDashboardNamespace) -ne 'false' -or
+    $obdServices[0].GetAttribute('foregroundServiceType', $machineDashboardNamespace) -ne 'connectedDevice') {
+    throw 'The OBD service must be private and connectedDevice only.'
+}
+Write-Output 'Packaged manifest privacy check passed: only approved Bluetooth, connected-device service, notification, wake lock, foreground location and AndroidX signature permissions are allowed; Android backup is disabled.'

@@ -38,8 +38,8 @@ Registrar una tarea no autoriza implementarla. Prioridades propuestas P0 (base y
 | B-020 | P2 | Propuesta | Lecturas avanzadas turbo/EGR/DPF y estados de limitación. |
 | B-021 | P2 | Investigación propuesta | Comparar adaptadores con log y latencia real; sin compra autorizada. |
 | B-022 | P2 | Investigación futura | CAN pasivo/híbrido, gateway y seguridad; no instalar ni transmitir sin diseño autorizado. |
-| B-023 | P0 | Implementación propuesta; validación física pendiente | Pantalla activa visible, bloqueo manual permitido; prueba timeout 15 s y sesión 30 min. |
-| B-024 | P0 | Requisito aprobado; diseño pendiente | Conexión persistente, foreground service connectedDevice candidato, notificación y desconexión explícita, recuperación tras pérdida/encendido; force-stop no garantizado. |
+| B-023 | P0 | Integrado; validación física pendiente | Pantalla activa visible, bloqueo manual permitido; prueba timeout 15 s y sesión 30 min. |
+| B-024 | P0 | Implementación en revisión | Servicio connectedDevice, notificación, wake lock acotado y desconexión explícita; reintentos 2–30 s, sin muestras antiguas. CI y aceptación física pendientes; force-stop no garantizado. |
 | B-025 | P0 | Investigación propuesta | Identificar ECU real, HW/SW/protocolo; Bosch exacto no confirmado. |
 | B-026 | P0 | Propuesta | Catálogo por perfil: identificador, servicio, unidad, escala, evidencia, disponibilidad y frecuencia. |
 | B-027 | P0 | Investigación propuesta | Compatibilidad ISO-TP/UDS del adaptador; sólo consultas verificadas. |

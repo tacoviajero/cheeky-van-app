@@ -84,7 +84,9 @@ tests are a separate required gate until an emulator CI job is configured.
 Bluetooth uses BLUETOOTH on API 23–30 and runtime BLUETOOTH_CONNECT on API 31+.
 The app lists paired devices without discovery. Foreground coarse/fine location
 permission supplies actual device coordinates and available altitude, independently
-of the engine simulation. Location updates run only while the activity is visible.
+of the engine simulation. Location updates run only while the activity is visible. B-024 uses a private
+connected-device foreground service, optional notifications and a bounded partial
+wake lock for an explicitly requested Bluetooth session, until disconnect or OS stop.
 There is no
 network, persistence or logging feature. Backup and transfer rules exclude app data.
 AndroidX contributes one internal signature permission that requires no user prompt.

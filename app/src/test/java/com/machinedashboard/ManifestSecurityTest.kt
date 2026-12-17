@@ -19,7 +19,7 @@ class ManifestSecurityTest {
     }
 
     @Test
-    fun requestsOnlyPairedBluetoothAndForegroundLocationPermissions() {
+    fun requestsOnlyApprovedPermissions() {
         val manifest = manifest()
         val namespace = "http://schemas.android.com/apk/res/android"
         val nodes = manifest.getElementsByTagName("uses-permission")
@@ -33,12 +33,28 @@ class ManifestSecurityTest {
                 "android.permission.BLUETOOTH" to "30",
                 "android.permission.BLUETOOTH_CONNECT" to "",
                 "android.permission.ACCESS_COARSE_LOCATION" to "",
-                "android.permission.ACCESS_FINE_LOCATION" to ""
+                "android.permission.ACCESS_FINE_LOCATION" to "",
+                "android.permission.FOREGROUND_SERVICE" to "",
+                "android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE" to "",
+                "android.permission.POST_NOTIFICATIONS" to "",
+                "android.permission.WAKE_LOCK" to ""
             ),
             permissions
         )
-        assertEquals(4, nodes.length)
+        assertEquals(8, nodes.length)
         assertEquals(0, manifest.getElementsByTagName("uses-permission-sdk-23").length)
+    }
+
+    @Test
+    fun obdServiceIsPrivateAndOnlyConnectedDevice() {
+        val manifest = manifest()
+        val namespace = "http://schemas.android.com/apk/res/android"
+        val services = manifest.getElementsByTagName("service")
+        assertEquals(1, services.length)
+        val service = services.item(0) as Element
+        assertEquals(".data.ObdForegroundService", service.getAttributeNS(namespace, "name"))
+        assertEquals("false", service.getAttributeNS(namespace, "exported"))
+        assertEquals("connectedDevice", service.getAttributeNS(namespace, "foregroundServiceType"))
     }
 
     @Test

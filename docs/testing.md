@@ -4,8 +4,8 @@
 
 `spotlessCheck` enforces Kotlin formatting via ktlint and project whitespace.
 `lintDebug` runs Android static analysis with warnings treated as errors. Kotlin compiler
-warnings also fail builds. `testDebugUnitTest` runs three privacy regression tests:
-the app requests only paired-Bluetooth connection permissions, disables Android backup with explicit rules,
+warnings also fail builds. `testDebugUnitTest` runs privacy regression tests:
+the app requests only approved permissions, disables Android backup with explicit rules,
 and excludes persistent storage from both cloud backup and device transfers. These parse
 the actual source manifest and backup configuration, rather than generated constants.
 Dependency-version update notices are excluded from lint because the compatible
@@ -19,7 +19,9 @@ on a connected device/emulator. It checks the title, connection status and safet
 The source-manifest checks are supplemented by `scripts/Test-PackagedManifest.ps1`,
 which runs after builds locally and in CI. It allows AndroidX's internal signature
 permission, BLUETOOTH limited to API 30, BLUETOOTH_CONNECT and foreground COARSE/FINE
-location. Backup remains disabled. Other permissions are rejected, including
+location, plus the B-024 foreground service, connectedDevice, optional notification
+and wake lock permissions. The OBD service must be non-exported and connectedDevice only.
+Backup remains disabled. Other permissions are rejected, including
 discovery, background location and network access.
 
 CI builds both APKs and uploads reports. Instrumentation execution is a separate required
@@ -78,7 +80,7 @@ Record adapter firmware/protocol in private notes, with identifying fields redac
 - Disconnect Bluetooth/remove adapter: session exits cleanly and values become unavailable.
 - ECU temporarily unavailable: timeout/protocol states remain distinct; UI stays responsive.
 - Unsupported PID: skip unsupported polling and display unavailable.
-- Background/foreground: verify cleanup, stale-data removal and explicit reconnection.
+- Background/foreground, manual lock, and activity recreation: verify continuous live acquisition, notification and existing session on return. Check disconnect from both app and notification; confirm no wake lock or retry remains.
 - Reconnect: fresh initialization and discovery, one request at a time, no old data.
 - Deny/revoke connection permission: clear user-action state, no crash or scan/location request.
 - Check allowed commands in opt-in redacted test tracing; ensure no vehicle state writes.
