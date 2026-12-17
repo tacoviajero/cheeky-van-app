@@ -8,7 +8,7 @@ Registrar una tarea no autoriza implementarla. Prioridades propuestas P0 (base y
 | R6 | Cerrado remoto | PR #14 integrada; CI posterior aprobado. |
 | R7 | Cerrado remoto | Reconciliar estado funcional, arquitectura, evidencia y alcance con main y decisiones del propietario. |
 | R8 | Cerrado remoto | Consolidar decisiones y backlog funcional priorizado, contrastando con código vigente. |
-| R9 | Pendiente | Reconciliar workspace local sin sobrescribir trabajo ni reescribir historial. |
+| R9 | Cerrado | Reconciliar workspace local sin sobrescribir trabajo ni reescribir historial. |
 | V-001 | Pendiente | Validación física de nueve PIDs, frecuencia, permisos, pérdida/reconexión y estéreo definitivo. |
 | V-002 | Pendiente | Cobertura aislada de corte tras 0120, bloque extendido malformado y publicación temporal secundaria. |
 
@@ -16,8 +16,8 @@ Registrar una tarea no autoriza implementarla. Prioridades propuestas P0 (base y
 
 | ID | Prioridad | Estado | Alcance / aceptación |
 | --- | --- | --- | --- |
-| B-001 | P0 | Cerrado remoto / local pendiente | Reconciliación Git; R9 pendiente. |
-| B-002 | P0 | Cerrado remoto / local pendiente | Estándares 1.2.0 integrados; actualización 1.2.1 propuesta; R9 pendiente. |
+| B-001 | P0 | Cerrado | Reconciliación Git verificada en R9.1/R9.2. |
+| B-002 | P0 | Cerrado | Estándares 1.2.1 integrados y verificados localmente en R9.2. |
 | B-003 | P0 | Propuesta | Log técnico OBD: TX/RX, latencia, protocolo, errores, reconexión, frecuencia, exportación asíncrona. |
 | B-004 | P0 | Propuesta | Timestamp por muestra, reloj monotónico, unidad, PID, origen, validez, vehículo/sesión; métricas y pérdidas. |
 | B-005 | P0 | Requisito aprobado | Scheduler secuencial independiente por vencimiento; RPM/velocidad/MAP misma prioridad máxima. Objetivo exploratorio 5–10 Hz por señal, medir hardware; no garantía. No bloquear por PID incompatible. |
@@ -38,7 +38,7 @@ Registrar una tarea no autoriza implementarla. Prioridades propuestas P0 (base y
 | B-020 | P2 | Propuesta | Lecturas avanzadas turbo/EGR/DPF y estados de limitación. |
 | B-021 | P2 | Investigación propuesta | Comparar adaptadores con log y latencia real; sin compra autorizada. |
 | B-022 | P2 | Investigación futura | CAN pasivo/híbrido, gateway y seguridad; no instalar ni transmitir sin diseño autorizado. |
-| B-023 | P0 | Requisito aprobado | Pantalla activa visible, bloqueo manual permitido; prueba timeout 15 s y sesión 30 min. |
+| B-023 | P0 | Implementación propuesta; validación física pendiente | Pantalla activa visible, bloqueo manual permitido; prueba timeout 15 s y sesión 30 min. |
 | B-024 | P0 | Requisito aprobado; diseño pendiente | Conexión persistente, foreground service connectedDevice candidato, notificación y desconexión explícita, recuperación tras pérdida/encendido; force-stop no garantizado. |
 | B-025 | P0 | Investigación propuesta | Identificar ECU real, HW/SW/protocolo; Bosch exacto no confirmado. |
 | B-026 | P0 | Propuesta | Catálogo por perfil: identificador, servicio, unidad, escala, evidencia, disponibilidad y frecuencia. |
