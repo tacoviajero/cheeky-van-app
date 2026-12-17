@@ -20,7 +20,12 @@ interface ObdTechnicalLog {
         fun sanitizeResponse(response: String): String =
             response.uppercase(Locale.ROOT).take(4096).map {
                 if (it.isDigit() || it in 'A'..'F' || it == '\r' || it == '\n' ||
-                    it == ' ' || it == '>' || it == ':'\n                ) {\n                    it\n                } else {\n                    '*'\n                }
+                    it == ' ' || it == '>' || it == ':'
+                ) {
+                    it
+                } else {
+                    '*'
+                }
             }.joinToString("")
     }
 }
