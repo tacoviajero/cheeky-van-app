@@ -76,11 +76,16 @@ class PersistentObdTechnicalLog(
             "type" to type,
             "appVersion" to BuildConfig.VERSION_NAME
         )
-        val allowed = setOf("command", "response", "latencyMs", "protocol",
-            "supportedPids", "hz", "target", "reason", "requested")
+        val allowed = setOf(
+            "command", "response", "latencyMs", "protocol",
+            "supportedPids", "hz", "target", "reason", "requested"
+        )
         fields.filter { it.first in allowed }.forEach { (key, value) -> values[key] = value }
-        if (!queue.offer(JsonlCodec.encode(values))) dropped.incrementAndGet()
-        else wake.trySend(Unit)
+        if (!queue.offer(JsonlCodec.encode(values))) {
+            dropped.incrementAndGet()
+        } else {
+            wake.trySend(Unit)
+        }
     }
 
     /** Explicit snapshot. Serialize against rotation and flush queued records first. */
@@ -89,8 +94,9 @@ class PersistentObdTechnicalLog(
             lock.withLock {
                 drain()
                 output.use { stream ->
-                    ((3 downTo 1).map { File(directory, "log-$it.jsonl") } +
-                        File(directory, "current.jsonl")).filter { it.isFile }.forEach { file ->
+                    val files = (3 downTo 1).map { File(directory, "log-$it.jsonl") } +
+                        File(directory, "current.jsonl")
+                    files.filter { it.isFile }.forEach { file ->
                         file.inputStream().use { it.copyTo(stream) }
                     }
                 }
@@ -131,7 +137,9 @@ class PersistentObdTechnicalLog(
             if (oldest.exists() && !oldest.delete()) throw IOException("Rotation failed")
             for (index in 2 downTo 1) {
                 val source = File(directory, "log-$index.jsonl")
-                if (source.exists() && !source.renameTo(File(directory, "log-${index + 1}.jsonl"))) {
+                if (source.exists() &&
+                    !source.renameTo(File(directory, "log-${index + 1}.jsonl"))
+                ) {
                     throw IOException("Rotation failed")
                 }
             }
