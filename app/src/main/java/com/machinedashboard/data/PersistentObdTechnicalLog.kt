@@ -1,7 +1,6 @@
 package com.machinedashboard.data
 
 import android.content.Context
-import com.machinedashboard.BuildConfig
 import java.io.File
 import java.io.FileOutputStream
 import java.io.IOException
@@ -77,7 +76,7 @@ class PersistentObdTechnicalLog(
         val values = linkedMapOf<String, Any?>(
             "timestamp" to timestamp(),
             "type" to type,
-            "appVersion" to BuildConfig.VERSION_NAME
+            "appVersion" to context.packageManager.getPackageInfo(context.packageName, 0).versionName
         )
         val allowed = setOf(
             "command", "response", "latencyMs", "protocol",
