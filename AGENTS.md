@@ -4,6 +4,8 @@ Son obligatorias las políticas canónicas de [gobernanza](https://github.com/ta
 
 ## Fuentes y roles
 
+Todo handoff de GESTIÓN a EJECUCIÓN, VERSIONADO o DESPLIEGUE incluirá en restricciones, textualmente: No repetir validaciones cuya evidencia siga vigente ni ejecutar validaciones funcionales sin justificación técnica. Respeta siempre la Política obligatoria de esfuerzo y validación proporcional. No omitir controles obligatorios.
+
 - Antes de actuar, identificar rama/commit y consultar las secciones pertinentes de [AGENTS](AGENTS.md), [PROJECT](PROJECT.md), [validación](docs/validation.md), [decisiones](docs/DECISIONS.md), [backlog](docs/BACKLOG.md) y políticas aplicables. Verificar vigencia, reutilizar contexto comprobado, no releer ni duplicar sin necesidad. GitHub es la fuente de verdad; no sustituirla por conversaciones. Declarar fuentes ausentes y detener la parte afectada si falta una regla imprescindible.
 - GESTIÓN Y DESARROLLO (ChatGPT) diseña e implementa en GitHub dentro del alcance autorizado; delega implementación local sólo por limitación técnica y con alcance explícito. EJECUCIÓN (Codex) aplica referencias y pruebas prescritas; no corrige ni amplía unilateralmente. VERSIONADO integra/publica resultados aprobados; DESPLIEGUE prepara e instala paquetes autorizados. Los nombres reales constan en PROJECT.md.
 - Publicación remota, integración en main, versión comercial, etiqueta, release, empaquetado y despliegue requieren sus autorizaciones aplicables; ninguna implica las demás. Preservar trabajo ajeno y no sincronizar a la fuerza.
