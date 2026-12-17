@@ -75,20 +75,22 @@ class MainActivity : ComponentActivity() {
                 ) { uri: Uri? ->
                     if (uri != null) {
                         uiScope.launch {
-                        val success = try {
-                            contentResolver.openOutputStream(uri)?.let {
-                                technicalLog.exportTo(it)
-                            } ?: false
-                        } catch (_: Exception) { false }
-                        Toast.makeText(
-                            this@MainActivity,
-                            if (success) {
-                                "Registro OBD exportado"
-                            } else {
-                                "Error al exportar el registro"
-                            },
-                            Toast.LENGTH_LONG
-                        ).show()
+                            val success = try {
+                                contentResolver.openOutputStream(uri)?.let {
+                                    technicalLog.exportTo(it)
+                                } ?: false
+                            } catch (_: Exception) {
+                                false
+                            }
+                            Toast.makeText(
+                                this@MainActivity,
+                                if (success) {
+                                    "Registro OBD exportado"
+                                } else {
+                                    "Error al exportar el registro"
+                                },
+                                Toast.LENGTH_LONG
+                            ).show()
                         }
                     }
                 }
