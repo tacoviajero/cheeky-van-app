@@ -18,4 +18,6 @@ Los ADR técnicos existentes conservan su autoridad: [fundación](decisions/0001
 
 | D-010 | 2026-12-16 | Aprobada; implementación en revisión | B-024: servicio connectedDevice, propietario único de la sesión en proceso, desconexión desde app/notificación, reintento acotado y wake lock renovable durante sesión real. Sin reinicio automático del proceso ni almacenamiento. | [ADR 0003](decisions/0003-persistent-obd.md) |
 
+| D-011 | 2026-12-17 | Implementada en rama; validación pendiente | B-003 usa registro JSONL privado con cola limitada, rotación máxima 8 MiB, activación manual y exportación SAF. No guarda identificadores de adaptador, VIN ni GPS; no cambia los comandos ni la frecuencia de adquisición. | B-003; ObdTechnicalLog.kt; PersistentObdTechnicalLog.kt |
+
 Fechas originales desconocidas se conservan como tales. Las decisiones nuevas de producto se registran por instrucción del propietario durante la reconciliación; no constituyen evidencia de ejecución.

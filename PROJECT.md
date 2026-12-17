@@ -76,6 +76,10 @@ Las verificaciones históricas en Xiaomi no certifican la revisión actual ni el
 - Caja negra: registrar telemetría real y eventos con tiempo, origen y validez; disponer de historial y evidencia exportable para investigar incidentes. Detalles de implementación y criterios propuestos en backlog.
 - Arquitectura extensible por capacidades, sin asumir que todo vehículo admite los mismos PIDs.
 
+## B-003 — registro técnico OBD
+
+Implementación publicada en la rama `feature/b003-obd-technical-log`, pendiente de CI y aceptación. Registro detallado desactivado por defecto, almacenamiento interno JSONL de máximo 8 MiB en cuatro archivos, cola acotada de 512 eventos y exportación explícita mediante selector de documentos Android. Errores de almacenamiento no detienen la adquisición; descarta eventos si se satura la cola. Se omiten identificadores del adaptador, VIN y GPS; el protocolo y las respuestas se restringen a caracteres del marco OBD. No se modifica el scheduler ni se implementa historial de telemetría (B-004/B-007).
+
 ## Alcance posterior y exclusiones
 
 El roadmap existente menciona tableros configurables, mapas, viajes,
