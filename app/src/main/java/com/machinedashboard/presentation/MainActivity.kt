@@ -3,12 +3,12 @@ package com.machinedashboard.presentation
 import android.Manifest
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
-import android.net.Uri
-import android.widget.Toast
 import android.view.WindowManager
+import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
@@ -23,9 +23,9 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.core.view.WindowCompat
@@ -73,7 +73,8 @@ class MainActivity : ComponentActivity() {
                 val exportLauncher = rememberLauncherForActivityResult(
                     ActivityResultContracts.CreateDocument("application/x-ndjson")
                 ) { uri: Uri? ->
-                    if (uri != null) uiScope.launch {
+                    if (uri != null) {
+                        uiScope.launch {
                         val success = try {
                             contentResolver.openOutputStream(uri)?.let {
                                 technicalLog.exportTo(it)
@@ -88,6 +89,7 @@ class MainActivity : ComponentActivity() {
                             },
                             Toast.LENGTH_LONG
                         ).show()
+                        }
                     }
                 }
                 var adapters by remember { mutableStateOf<List<PairedAdapter>?>(null) }
