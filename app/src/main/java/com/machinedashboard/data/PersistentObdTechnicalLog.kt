@@ -29,7 +29,10 @@ class PersistentObdTechnicalLog(
     context: Context,
     private val directory: File = File(context.filesDir, "obd-technical-log")
 ) : ObdTechnicalLog {
-    private val preferences = context.getSharedPreferences(\n        "obd_technical_log",\n        Context.MODE_PRIVATE\n    )
+    private val preferences = context.getSharedPreferences(
+        "obd_technical_log",
+        Context.MODE_PRIVATE
+    )
     private val queue = ArrayBlockingQueue<String>(512)
     private val wake = Channel<Unit>(Channel.CONFLATED)
     private val lock = Mutex()
