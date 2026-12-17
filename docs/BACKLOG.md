@@ -18,7 +18,7 @@ Registrar una tarea no autoriza implementarla. Prioridades propuestas P0 (base y
 | --- | --- | --- | --- |
 | B-001 | P0 | Cerrado | Reconciliación Git verificada en R9.1/R9.2. |
 | B-002 | P0 | Cerrado | Estándares 1.2.1 integrados y verificados localmente en R9.2. |
-| B-003 | P0 | Propuesta | Log técnico OBD: TX/RX, latencia, protocolo, errores, reconexión, frecuencia, exportación asíncrona. |
+| B-003 | P0 | Implementado en rama; CI y aceptación pendientes | Log técnico independiente: eventos TX/RX, latencia, protocolo, sensores, errores, reconexión, frecuencia, cola persistente, rotación, ajustes y exportación JSONL. |
 | B-004 | P0 | Propuesta | Timestamp por muestra, reloj monotónico, unidad, PID, origen, validez, vehículo/sesión; métricas y pérdidas. |
 | B-005 | P0 | Requisito aprobado | Scheduler secuencial independiente por vencimiento; RPM/velocidad/MAP misma prioridad máxima. Objetivo exploratorio 5–10 Hz por señal, medir hardware; no garantía. No bloquear por PID incompatible. |
 | B-006 | P0 | Requisito aprobado | Boost relativo (MAP−BARO)/100 bar; BARO vigente, sin valor inventado. MAP ya existe; prioridad y cálculo pendientes. |
