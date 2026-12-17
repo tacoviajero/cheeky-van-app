@@ -81,7 +81,11 @@ class MainActivity : ComponentActivity() {
                         } catch (_: Exception) { false }
                         Toast.makeText(
                             this@MainActivity,
-                            if (success) "Registro OBD exportado" else "Error al exportar el registro",
+                            if (success) {
+                                "Registro OBD exportado"
+                            } else {
+                                "Error al exportar el registro"
+                            },
                             Toast.LENGTH_LONG
                         ).show()
                     }
