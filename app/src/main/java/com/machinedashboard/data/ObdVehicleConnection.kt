@@ -54,7 +54,10 @@ class ObdVehicleConnection(
         } else {
             "Adaptador de prueba"
         }
-        log.event("session_start", "target" to if (target is ConnectionTarget.Bluetooth) "vehicle" else "test")
+        log.event(
+            "session_start",
+            "target" to if (target is ConnectionTarget.Bluetooth) "vehicle" else "test"
+        )
         mutableSamples.value = null
         mutableStatus.value = ConnectionStatus(ConnectionPhase.CONNECTING, name)
         var transport: ObdTransport? = null
@@ -81,7 +84,11 @@ class ObdVehicleConnection(
                 } catch (error: Exception) {
                     if (error !is CancellationException || error is TimeoutCancellationException) {
                         log.event("exchange_error", "command" to command.wire,
-                            "reason" to if (error is TimeoutCancellationException) "timeout" else "communication",
+                            "reason" to if (error is TimeoutCancellationException) {
+                                "timeout"
+                            } else {
+                                "communication"
+                            },
                             "latencyMs" to (System.nanoTime() - started) / 1_000_000.0)
                     }
                     throw error
