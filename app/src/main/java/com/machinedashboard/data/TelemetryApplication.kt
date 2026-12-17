@@ -9,6 +9,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 
 class TelemetryApplication : Application() {
+    val technicalLog by lazy { PersistentObdTechnicalLog(this) }
+
     val session by lazy {
         val paired = PairedBluetoothAdapters(this)
         val connection = ObdVehicleConnection(factory = { target ->
@@ -19,7 +21,7 @@ class TelemetryApplication : Application() {
                     target.adapter
                 )
             }
-        })
+        }, log = technicalLog)
         ObdSessionController(
             connection,
             CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
