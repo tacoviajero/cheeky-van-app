@@ -2,6 +2,7 @@ package com.machinedashboard.data
 
 import android.content.Context
 import com.machinedashboard.BuildConfig
+import java.io.FileOutputStream
 import java.io.File
 import java.io.IOException
 import java.io.OutputStream
@@ -136,7 +137,9 @@ class PersistentObdTechnicalLog(
                 throw IOException("Rotation failed")
             }
         }
-        current.appendText(line + "\n", Charsets.UTF_8)
+        FileOutputStream(current, true).use { stream ->
+            stream.write((line + "\n").toByteArray(Charsets.UTF_8))
+        }
     }
 
     private fun timestamp(): String {
