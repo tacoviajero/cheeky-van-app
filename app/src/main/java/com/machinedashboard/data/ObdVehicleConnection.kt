@@ -48,6 +48,7 @@ class ObdVehicleConnection(
 
     override suspend fun run(target: ConnectionTarget) = session.withLock {
         requestedDisconnect = false
+        log.resetFrequency()
         val name = if (target is ConnectionTarget.Bluetooth) {
             target.adapter.name
         } else {
@@ -175,7 +176,7 @@ class ObdVehicleConnection(
             log.event("error", "reason" to "connection")
             fail(name, ConnectionError.CONNECTION)
         } finally {
-            transport?.close()
+            try { transport?.close() } catch (_: Exception) { }
             log.event("session_end", "requested" to requestedDisconnect)
             active = null
             mutableSamples.value = null
