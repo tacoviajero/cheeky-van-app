@@ -1,5 +1,11 @@
 # Evidencia de validación — fundación y desarrollo local
 
+## Procedimiento vigente de validación
+
+Aplicar [AGENTS](../AGENTS.md) y las políticas globales enlazadas. GESTIÓN prescribe verificaciones según riesgo; EJECUCIÓN reporta sin corregir ni ampliar unilateralmente. Para documentación de nivel 1 revisar diff, enlaces, coherencia y alcance; no repetir compilaciones ni pruebas de código intacto salvo control obligatorio. Para cambios funcionales usar los comandos pertinentes de [testing](testing.md) y [CONTRIBUTING](../CONTRIBUTING.md). Distinguir evidencia estática, JVM, compilación, instrumentación ejecutada, aceptación visual y hardware real. Aislar, registrar y limpiar recursos temporales incluso ante fallo. Los informes de Codex siguen el protocolo de cierre de AGENTS.
+
+Base integrada: `dcbd86a39c1c9be153ebfe9f1842e2bef5677542`, PR #13; [CI posterior aprobado](https://github.com/tacoviajero/cheeky-van-app/actions/runs/49974705411). La evidencia histórica inferior se conserva; sus estados pendientes se interpretan según la fecha de cada registro.
+
 ## Suavizado de la simulación e identificación de MAP y MAF
 
 La simulación interpola RPM y velocidad cada 100 ms entre escenas de un segundo.
