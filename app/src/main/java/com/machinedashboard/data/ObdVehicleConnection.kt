@@ -76,20 +76,26 @@ class ObdVehicleConnection(
                         connectedTransport.exchange(command)
                     }
                     val now = System.nanoTime()
-                    log.event("rx", "command" to command.wire,
+                    log.event(
+                        "rx",
+                        "command" to command.wire,
                         "response" to ObdTechnicalLog.sanitizeResponse(response),
-                        "latencyMs" to (now - started) / 1_000_000.0)
+                        "latencyMs" to (now - started) / 1_000_000.0
+                    )
                     if (command.metric != null) log.frequency(command.wire, now)
                     return response
                 } catch (error: Exception) {
                     if (error !is CancellationException || error is TimeoutCancellationException) {
-                        log.event("exchange_error", "command" to command.wire,
+                        log.event(
+                            "exchange_error",
+                            "command" to command.wire,
                             "reason" to if (error is TimeoutCancellationException) {
                                 "timeout"
                             } else {
                                 "communication"
                             },
-                            "latencyMs" to (System.nanoTime() - started) / 1_000_000.0)
+                            "latencyMs" to (System.nanoTime() - started) / 1_000_000.0
+                        )
                     }
                     throw error
                 }
@@ -103,8 +109,11 @@ class ObdVehicleConnection(
                 supported += ObdProtocol.supported(command, request(command))
             }
             val protocol = ObdProtocol.protocol(request(ObdCommand.PROTOCOL))
-            log.event("capabilities", "protocol" to protocol,
-                "supportedPids" to ObdProtocol.telemetry.filter { it in supported }.map { it.wire })
+            log.event(
+                "capabilities",
+                "protocol" to protocol,
+                "supportedPids" to ObdProtocol.telemetry.filter { it in supported }.map { it.wire }
+            )
             val priority = ObdProtocol.priorityTelemetry.filter { it in supported }
             val secondary = ObdProtocol.telemetry.filter { it in supported && it !in priority }
             val readings = ObdProtocol.telemetry.associateTo(
