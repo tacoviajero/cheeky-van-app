@@ -1,6 +1,7 @@
 package com.machinedashboard.data
 
 import android.content.Context
+import androidx.core.content.edit
 import java.io.File
 import java.io.FileOutputStream
 import java.io.IOException
@@ -59,7 +60,7 @@ class PersistentObdTechnicalLog(
 
     fun setEnabled(value: Boolean) {
         enabled = value
-        preferences.edit().putBoolean("enabled", value).apply()
+        preferences.edit { putBoolean("enabled", value) }
         tracker.reset()
         if (value) event("logging_enabled") else queue.clear()
     }
