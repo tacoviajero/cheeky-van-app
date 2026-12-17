@@ -2,7 +2,7 @@
 
 ## Foundation
 
-Cheeky Van App serves our VW Transporter T5, 2.0 TDI CAAC, manual. Architecture,
+Cheeky Van App prioritizes our VW Transporter T5, 2.0 TDI CAAC, manual. Extensibility by vehicle and adapter capability is an approved product direction, not an implemented feature. Architecture,
 dashboard behavior and performance work prioritize this personal vehicle. Interfaces
 isolate simulation, parsing and transport for testing. Vehicle-specific readings must
 be verified against the actual T5 and adapter before they enter the dashboard.
@@ -61,7 +61,7 @@ while circular instruments move to their slots with uniform local scaling. Seman
 targets use the same independent horizontal/vertical positioning. Immersive mode
 hides system bars with transient swipe access and preserves display-cutout clearance.
 
-A single coroutine owns sequential requests and a configurable polling interval.
+A single coroutine owns sequential requests: RPM and speed each round, one rotating secondary, 100 ms pause; publishes each response. Nine standard PIDs are listed in bluetooth.md. MAP is currently secondary.
 Connection state distinguishes disconnected, connecting, initializing, connected,
 and typed failures. Socket I/O runs off the main thread. Cancellation and disconnect
 must close the socket to unblock reads; source disposal and foreground/background
@@ -78,3 +78,7 @@ Use discovery before polling. No manufacturer-specific sensor assumptions. Disti
 Bluetooth failures, protocol failures, timeouts and missing data. Clear old samples on
 source/connection changes. Reconnection starts a fresh initialized session. Refresh
 rates are measured on hardware before product commitments.
+
+## Target architecture (proposal, not implemented)
+
+Transport → typed protocol → verified capability/profile catalog → serialized priority scheduler → timestamped telemetry → UI and asynchronous persistence/diagnostics/export. Keep Android lifecycle separate from acquisition; foreground connected-device service and Room are candidates requiring design approval. Preserve raw technical evidence separately from normalized samples. No interpolation in persistence. Measure actual throughput and queue loss; do not assume ELM or ECU rates. UDS read-only identifiers require verified ECU identity, addressing, units and availability. No arbitrary commands, writes or DTC clearing. See PROJECT.md and BACKLOG.md for scope and acceptance.
