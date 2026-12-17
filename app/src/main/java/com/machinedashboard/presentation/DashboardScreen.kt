@@ -25,6 +25,7 @@ import androidx.compose.material3.FilterChip
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.Composable
@@ -69,7 +70,12 @@ fun DashboardScreen(
     onBluetooth: () -> Unit,
     onDisconnect: () -> Unit,
     onDemo: () -> Unit,
-    onSimulateLoss: () -> Unit
+    onSimulateLoss: () -> Unit,
+    technicalLogEnabled: Boolean = false,
+    technicalLogError: String? = null,
+    technicalLogDrops: Long = 0,
+    onTechnicalLogEnabled: (Boolean) -> Unit = {},
+    onTechnicalLogExport: () -> Unit = {}
 ) {
     var page by rememberSaveable { mutableStateOf(0) }
     var detail by rememberSaveable { mutableStateOf<String?>(null) }
@@ -113,6 +119,23 @@ fun DashboardScreen(
                                 onDemo,
                                 onSimulateLoss
                             )
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Text("Registro técnico OBD detallado")
+                                Spacer(Modifier.width(12.dp))
+                                Switch(
+                                    checked = technicalLogEnabled,
+                                    onCheckedChange = onTechnicalLogEnabled,
+                                    modifier = Modifier.testTag("obd_log_enabled")
+                                )
+                            }
+                            Button(
+                                onClick = onTechnicalLogExport,
+                                modifier = Modifier.testTag("obd_log_export")
+                            ) { Text("Exportar registro JSONL") }
+                            technicalLogError?.let { Text(it, color = Color(0xFFFFC08A)) }
+                            if (technicalLogDrops > 0) {
+                                Text("Eventos descartados: $technicalLogDrops")
+                            }
                             Button(
                                 onClick = onLocation,
                                 modifier = Modifier.testTag("location")
