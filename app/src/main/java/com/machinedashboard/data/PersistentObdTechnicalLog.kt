@@ -38,6 +38,8 @@ class PersistentObdTechnicalLog(
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val dropped = AtomicLong()
     private val tracker = FrequencyTracker()
+    private val appVersion =
+        context.packageManager.getPackageInfo(context.packageName, 0).versionName
 
     @Volatile private var enabled = preferences.getBoolean("enabled", false)
 
@@ -76,7 +78,7 @@ class PersistentObdTechnicalLog(
         val values = linkedMapOf<String, Any?>(
             "timestamp" to timestamp(),
             "type" to type,
-            "appVersion" to context.packageManager.getPackageInfo(context.packageName, 0).versionName
+            "appVersion" to appVersion
         )
         val allowed = setOf(
             "command", "response", "latencyMs", "protocol",
