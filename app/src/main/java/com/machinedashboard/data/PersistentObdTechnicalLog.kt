@@ -45,7 +45,7 @@ class PersistentObdTechnicalLog(
 
     init {
         scope.launch {
-            for (signal in wake) {
+            for (ignored in wake) {
                 lock.withLock { drain() }
             }
         }
@@ -129,7 +129,7 @@ class PersistentObdTechnicalLog(
             if (oldest.exists() && !oldest.delete()) throw IOException("Rotation failed")
             for (index in 2 downTo 1) {
                 val source = File(directory, "log-$index.jsonl")
-                if (source.exists() && !source.renameTo(File(directory, "log-"+(index + 1)+".jsonl"))) {
+                if (source.exists() && !source.renameTo(File(directory, "log-${index + 1}.jsonl"))) {
                     throw IOException("Rotation failed")
                 }
             }
