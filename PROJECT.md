@@ -10,7 +10,7 @@ Los requisitos aprobados no constituyen autorización automática de implementac
 
 ## Engineering Standards
 
-[Engineering Standards adoptado — 1.2.1](https://github.com/tacoviajero/engineering-standards/commit/9e67de499ba8fce98f1625c9e76fa67392223726) (efectivo al integrar esta actualización; disponibilidad local pendiente de R9).
+[Engineering Standards adoptado — 1.2.1](https://github.com/tacoviajero/engineering-standards/commit/9e67de499ba8fce98f1625c9e76fa67392223726) (integrado en PR #16; disponibilidad local verificada en R9.2 sobre 581cd2ec240470ea388168779508cee0a0b9c416).
 
 Fuentes obligatorias: [AGENTS](AGENTS.md), este documento, [validación](docs/validation.md), [decisiones](docs/DECISIONS.md) y [backlog](docs/BACKLOG.md).
 
@@ -69,7 +69,7 @@ Las verificaciones históricas en Xiaomi no certifican la revisión actual ni el
 
 ## Requisitos nuevos aprobados, aún no implementados
 
-- Mantener pantalla activa mientras la app esté visible, sin impedir bloqueo manual.
+- Mantener pantalla activa mientras la app esté visible, sin impedir bloqueo manual. Implementación B-023 propuesta; comprobación física pendiente.
 - Mantener conexión y adquisición independientemente de la pantalla, pestaña o actividad visible hasta desconexión explícita; gestionar pérdida de enlace y recuperación sin fingir continuidad de muestras. Las restricciones del sistema operativo deben quedar visibles.
 - RPM, velocidad y MAP/boost tienen la misma prioridad máxima; medir frecuencia real por parámetro. Boost relativo en bar = (MAP kPa − BARO kPa)/100, sólo con entradas válidas y vigentes.
 - Objetivo visual 60 FPS independiente de frecuencia OBD; interpolación exclusivamente visual hacia muestras reales, sin inventar datos ni registrar valores interpolados.

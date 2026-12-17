@@ -644,3 +644,9 @@ ADB initially reported unauthorized. After phone authorization, USB update with
 `install --no-streaming -r` returned Success. MainActivity cold launch returned
 `Status: ok`, TotalTime 1598 ms, and was confirmed as topResumedActivity.
 This verifies installation and launch; T5/adapter readings remain pending.
+
+## B-023 — Keep screen on
+
+Risk 1. MainActivity sets FLAG_KEEP_SCREEN_ON on its window; Android resumes normal screen timeout when the activity is no longer visible. No permissions, brightness overrides, wake locks or OBD lifecycle changes. Source inspection only; mandatory CI pending. At the next authorized device delivery, set screen timeout to 15 s, verify visible operation for 30 min across tabs, manual lock, normal timeout after leaving the app and restore the original timeout. Physical acceptance remains pending.
+
+R9.2 verified clean local main and the five required documents at 581cd2ec240470ea388168779508cee0a0b9c416; CI run 49980788715 succeeded. Existing R2 evidence retained for unchanged paths.
