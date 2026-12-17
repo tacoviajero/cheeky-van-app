@@ -30,15 +30,29 @@ pendientes las demás lecturas y la adaptación al estéreo definitivo. Las prue
 históricas de la pantalla inicial en vertical y con texto
 al 200 % pertenecen al hito 0; el tablero actual usa exclusivamente horizontal.
 
+## Engineering Standards
+
+[Engineering Standards adoptado — 1.2.0](https://github.com/tacoviajero/engineering-standards/commit/30c902980acafe178b9a7c9c4e676b477cf23a9a) (registro efectivo al integrar esta propuesta en main; disponibilidad local pendiente de R9).
+
+Fuentes obligatorias: [AGENTS](AGENTS.md), este documento, [validación](docs/validation.md), [decisiones](docs/DECISIONS.md) y [backlog](docs/BACKLOG.md).
+
 ## Coordinación del trabajo
 
-- Todas las sesiones deben aplicar la [política obligatoria de esfuerzo y validación proporcional](AGENTS.md#política-obligatoria-de-esfuerzo-y-validación-proporcional), incluida en las reglas de trabajo.
+- Todas las sesiones deben aplicar la [políticas obligatorias](AGENTS.md), incluida en las reglas de trabajo.
 - Plataforma exclusiva: Android nativo.
 - Destino de uso: estéreo Android del coche, tipo tablet instalada en el tablero; orientación única horizontal y cinco tabs inferiores. El Xiaomi es un dispositivo provisional de pruebas. Resolución del estéreo pendiente de conocer.
-- Chat de desarrollo: implementación, arquitectura, pruebas y notas técnicas breves.
-- Chat de control de versiones: commits, ramas, publicación, PR y seguimiento de CI.
-- Chat de APK: generación y exportación de los APK para instalación y pruebas.
+- GESTIÓN Y DESARROLLO: chat «Gestion de cheeky van app», proyecto «Van-Nessa», ChatGPT.
+- EJECUCIÓN: chat «Ejecución», proyecto «Cheeky Van App», Codex.
+- VERSIONADO: chat «Control de versiones», proyecto «Cheeky Van App», Codex.
+- DESPLIEGUE: chat «Despliegue», proyecto «Cheeky Van App», Codex.
+- Responsabilidades, autorizaciones y comunicación de cierre: [AGENTS](AGENTS.md).
 - Cada entrega identifica la revisión del código y sus verificaciones para coordinar los chats.
+
+## Versionado y formatos
+
+Versión comercial X.Y.Z: X para cambios incompatibles o generacionales, Y para funcionalidades compatibles relevantes, Z para correcciones compatibles. VERSIONADO propone según cambios acumulados y el propietario autoriza. Distinguir versionName, versionCode, commit, etiqueta, APK y firma; versionCode aumenta al preparar una versión comercial autorizada para distribución cuando corresponda. No incrementar por cambios documentales ni commits ordinarios. Identificar origen, destino, hash y evidencia de cada entrega; seguir CONTRIBUTING.md.
+
+Validación visual nativa Android: teléfono horizontal y tablet/estéreo horizontal según uso previsto, referencias nominales adaptadas a dp y viewport efectivo. No se exige escritorio; la orientación vertical histórica del hito 0 no es requisito del tablero actual. Registrar dimensiones reales cuando se conozcan. Aplicar la política responsive enlazada en AGENTS.md sin rediseñar por esta adopción.
 
 ## Usuario y escenarios
 

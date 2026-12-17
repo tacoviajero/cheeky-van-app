@@ -1,6 +1,13 @@
 # Reglas de trabajo
 
-La política global de esfuerzo y validación proporcional y los complementos locales de este archivo son obligatorios para todas las tareas y sesiones del proyecto.
+Son obligatorias las políticas canónicas de [gobernanza](https://github.com/tacoviajero/engineering-standards/blob/main/policies/project-governance.md), [esfuerzo y validación](https://github.com/tacoviajero/engineering-standards/blob/main/policies/effort-validation.md) e [interfaces responsive](https://github.com/tacoviajero/engineering-standards/blob/main/policies/ui-responsive.md). La versión adoptada se registra en PROJECT.md.
+
+## Fuentes y roles
+
+- Antes de actuar, identificar rama/commit y consultar las secciones pertinentes de [AGENTS](AGENTS.md), [PROJECT](PROJECT.md), [validación](docs/validation.md), [decisiones](docs/DECISIONS.md), [backlog](docs/BACKLOG.md) y políticas aplicables. Verificar vigencia, reutilizar contexto comprobado, no releer ni duplicar sin necesidad. GitHub es la fuente de verdad; no sustituirla por conversaciones. Declarar fuentes ausentes y detener la parte afectada si falta una regla imprescindible.
+- GESTIÓN Y DESARROLLO (ChatGPT) diseña e implementa en GitHub dentro del alcance autorizado; delega implementación local sólo por limitación técnica y con alcance explícito. EJECUCIÓN (Codex) aplica referencias y pruebas prescritas; no corrige ni amplía unilateralmente. VERSIONADO integra/publica resultados aprobados; DESPLIEGUE prepara e instala paquetes autorizados. Los nombres reales constan en PROJECT.md.
+- Publicación remota, integración en main, versión comercial, etiqueta, release, empaquetado y despliegue requieren sus autorizaciones aplicables; ninguna implica las demás. Preservar trabajo ajeno y no sincronizar a la fuerza.
+- Los handoffs identifican fuentes, revisión, alcance, comprobaciones, cierre y nombres exactos de chat y proyecto destinatarios.
 
 ## Alcance y decisiones
 
@@ -14,7 +21,7 @@ La política global de esfuerzo y validación proporcional y los complementos lo
 
 - Antes de editar, inspecciona la estructura, las convenciones, las instrucciones aplicables y el estado de Git. Preserva los cambios preexistentes.
 - Ajusta la planificación al tamaño del cambio. Para funcionalidades relevantes, identifica comportamiento, componentes afectados, errores, criterios de aceptación y verificaciones antes de implementar.
-- Mantén una arquitectura proporcional y responsabilidades claras. Documenta decisiones importantes en `docs/decisions/` y justifica dependencias importantes.
+- Mantén una arquitectura proporcional y responsabilidades claras. Registra decisiones importantes en `docs/DECISIONS.md`, enlazando los ADR técnicos de `docs/decisions/` y justifica dependencias importantes.
 - Define criterios verificables. Vincula requisitos con pruebas o verificaciones manuales; añade pruebas apropiadas para comportamiento nuevo, errores y regresiones.
 - Sigue los comandos de validación y las convenciones de Git de `CONTRIBUTING.md` y `README.md`.
 - Informa qué cambió, qué verificaste, los resultados reales y los pendientes relevantes. Distingue compilación, pruebas automatizadas, revisión visual y validación con hardware.
@@ -28,10 +35,11 @@ La [política obligatoria compartida](https://github.com/tacoviajero/engineering
 - **Clasifica por impacto, no por número de archivos:** nivel 1 para cambios aislados y no críticos; nivel 2 para cambios funcionales que afecten componentes o integraciones; nivel 3 para seguridad/autenticación, migraciones, operaciones destructivas, concurrencia, arquitectura compartida o funcionalidades críticas.
 - **Valida según el riesgo:** nivel 1, comprobación puntual; nivel 2, pruebas específicas y de integraciones afectadas; nivel 3, pruebas relevantes de integración y regresión, ampliadas a la suite completa cuando el impacto o las reglas obligatorias lo exijan.
 - **Empieza por la verificación más específica** capaz de detectar el fallo. No repitas suites, compilaciones ni pruebas sobre un mismo estado sin justificación. No agregues pruebas ajenas al cambio ni transformes advertencias no relacionadas en tareas nuevas. Respeta siempre los controles obligatorios del repositorio y de CI; si son excesivos, propón revisarlos por separado, sin omitirlos.
-- **Limita la autonomía al alcance autorizado.** Puedes corregir fallos causados por tu trabajo y repetir sólo la verificación invalidada. Después de **dos intentos fallidos** sobre el mismo problema, detente y presenta el diagnóstico. Reporta fallos ajenos sin corregirlos; solicita autorización para refactorizaciones amplias, dependencias importantes o cambios arquitectónicos no aprobados.
+- **Limita la autonomía al alcance autorizado.** GESTIÓN puede corregir fallos causados por su trabajo y prescribir sólo la verificación invalidada. EJECUCIÓN reporta sin corregir salvo delegación expresa. Después de **dos intentos fallidos** sobre el mismo problema, detente y presenta el diagnóstico. Reporta fallos ajenos sin corregirlos; solicita autorización para refactorizaciones amplias, dependencias importantes o cambios arquitectónicos no aprobados.
 - **Reutiliza evidencia verificable** de pruebas previas sólo si código, dependencias y condiciones relevantes permanecen equivalentes y ninguna obligación exige repetirlas. Una afirmación no verificable de otro agente no basta.
+- **Limpieza:** registrar y aislar recursos temporales de pruebas; garantizar su limpieza incluso ante fallos o interrupciones, verificar pertenencia antes de borrar y reportar fallos de limpieza.
 - **Detente** cuando se cumplan los criterios de aceptación y las verificaciones necesarias, o cuando exista un bloqueo o decisión no autorizada. No busques más problemas por costumbre.
-- **Al cerrar**, informa brevemente qué cambió, qué comprobaste y su resultado, qué quedó sin verificar y los bloqueos pertinentes.
+- **Al cerrar**, aplica el protocolo de comunicación de este archivo.
 
 `docs/validation.md` registra evidencia específica del proyecto y sus hitos; preserva esa evidencia histórica. Esta sección aplica la política global sin sustituir sus normas técnicas particulares. Las actualizaciones futuras de la política canónica **no se sincronizan automáticamente**: revisa su impacto y actualiza estas instrucciones de forma explícita. Requisitos de seguridad, CI e instrucciones de mayor prioridad siguen siendo obligatorios.
 
@@ -55,11 +63,13 @@ La [política obligatoria compartida](https://github.com/tacoviajero/engineering
 
 ## Comunicación
 
-- Sé directo y concreto. Explica consecuencias y decisiones relevantes con detalle proporcional al cambio.
+GESTIÓN comunica directamente al propietario. EJECUCIÓN, VERSIONADO y DESPLIEGUE aplican exclusivamente el [protocolo canónico de cierre](https://github.com/tacoviajero/engineering-standards/blob/main/policies/project-governance.md#91-protocolo-de-comunicación-y-cierre-de-agentes-operativos): un único informe técnico dirigido a GESTIÓN, sin duplicarlo ni explicarlo al propietario; estado directo COMPLETADO, FALLIDO — motivo breve, o BLOQUEADO — motivo breve. Solicitar intervención sólo cuando sea indispensable, exista autorización obligatoria, riesgo crítico o acción reservada al propietario. No proponer tareas adicionales; finalizar tras entregar informe y estado. Registrar errores, riesgos, limitaciones y controles pendientes en el informe.
+
+- Sé directo y concreto.
 - Evita autoelogios, comentarios sobre la profundidad del análisis y contrastes con enfoques inferiores.
 - Mantén la documentación breve y actualizada; enlaza la información existente para evitar duplicaciones.
 
-## Política obligatoria de esfuerzo y validación proporcional
+## Complementos locales de esfuerzo
 
 La sección [Política global de esfuerzo y validación proporcional](#política-global-de-esfuerzo-y-validación-proporcional) establece las obligaciones comunes. Se aplican además estos complementos locales:
 
