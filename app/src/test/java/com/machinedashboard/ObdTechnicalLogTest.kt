@@ -2,8 +2,8 @@ package com.machinedashboard
 
 import com.machinedashboard.data.FrequencyTracker
 import com.machinedashboard.data.ObdTechnicalLog
-import com.machinedashboard.domain.ConnectionTarget
 import com.machinedashboard.data.ObdVehicleConnection
+import com.machinedashboard.domain.ConnectionTarget
 import com.machinedashboard.transport.TestObdTransport
 import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.launch
