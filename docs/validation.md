@@ -121,7 +121,7 @@ ni cierran todos los hitos funcionales posteriores.
 
 ## B-003 — evidencia pendiente (2026-12-17)
 
-Implementación propuesta en `feature/b003-obd-technical-log`: pruebas JVM nuevas `ObdTechnicalLogTest` para eventos, frecuencia monotónica y sanitización. La PR y sus controles obligatorios CI deberán establecer compilación/formatting/lint y pruebas; no hay aceptación física OBD registrada para esta modificación. Validar en dispositivo, cuando se autorice, persistencia entre sesiones, rotación, fallos de almacenamiento y exportación SAF. No reutilizar la evidencia de B-024 como validación de B-003.
+Implementación publicada en `feature/b003-obd-technical-log`, PR #19: pruebas JVM `ObdTechnicalLogTest` para eventos, frecuencia monotónica y sanitización. CI aprobado para el commit `0ec784b09cd187fec7ece3e766d405bc85c75efe`: [Actions 50106439165](https://github.com/tacoviajero/cheeky-van-app/actions/runs/50106439165), con Spotless, lint, pruebas JVM, compilaciones debug y verificación del manifiesto. No hay aceptación física OBD registrada para esta modificación. Validar en dispositivo, cuando se autorice, persistencia entre sesiones, rotación, fallos de almacenamiento y exportación SAF. No reutilizar la evidencia de B-024 como validación de B-003.
 
 ## Archivo histórico: hito 0 — 2026-11-16
 
