@@ -4,6 +4,14 @@
 
 PR #13 merge dcbd86a, PR #14 merge c95c0a9; [CI posterior R6 aprobado](https://github.com/tacoviajero/cheeky-van-app/actions/runs/49977464356). R2 reportó 21 pruebas JVM aprobadas, formato, lint, compilación debug e instrumentación compilada (no ejecutada), manifiesto empaquetado. No repetir por cambios documentales. APK local reportado 2026-12-15, SHA256 68D243A0F1605B7BA92C5575608B1B5B5C75B538D9C317A359ED39857634AFF5, generado desde 185579a con cambios locales; no equivale a main actual. Workspace y APK instalado actual pendientes de R9. RPM real observada por propietario; no existe log propio para certificar frecuencia ni nuevos PIDs. CSV externo no mide rendimiento de la app; aceite 421.9 °C no es lectura válida confirmada. Hardware y estéreo pendientes.
 
+## Adopción documental propuesta — Engineering Standards 1.3.0 (2026-12-18)
+
+Cambio documental de nivel 1, independiente de las PR funcionales. GESTIÓN sólo revisa documentación y prepara handoffs; EJECUCIÓN implementa y valida localmente; VERSIONADO gestiona commits e integración autorizada. Evidencia de esta propuesta: inspección del contenido en GitHub, revisión de cambios y coherencia con las políticas canónicas. No exige compilar, ejecutar JVM, crear APK ni instalar la aplicación, salvo controles obligatorios que determine el repositorio/CI.
+
+Se conserva la aceptación física de Nessa: lecturas y frecuencias reales con la T5 2.0 TDI CAAC y su adaptador Bluetooth, reconexiones, permisos, pérdida de enlace, sesión con pantalla bloqueada y verificación en el estéreo Android cuando corresponda. Las verificaciones deben hacerse en condiciones seguras, con vehículo detenido y ventilación adecuada, y registrar dispositivo, adaptador, versión/revisión, tiempos, resultados y limitaciones. Las comprobaciones de JVM, simulación, CI, capturas o instalación en Xiaomi no reemplazan esas pruebas. No atribuir a esta adopción nuevas pruebas físicas ni cierres de B-023/B-024/B-003.
+
+No se autorizan cambios funcionales, versiones comerciales, empaquetado, distribución ni despliegue. Las secciones históricas siguientes conservan sus fechas y evidencias originales.
+
 ## Procedimiento vigente de validación
 
 Aplicar [AGENTS](../AGENTS.md) y las políticas globales enlazadas. GESTIÓN prescribe verificaciones según riesgo; EJECUCIÓN reporta sin corregir ni ampliar unilateralmente. Para documentación de nivel 1 revisar diff, enlaces, coherencia y alcance; no repetir compilaciones ni pruebas de código intacto salvo control obligatorio. Para cambios funcionales usar los comandos pertinentes de [testing](testing.md) y [CONTRIBUTING](../CONTRIBUTING.md). Distinguir evidencia estática, JVM, compilación, instrumentación ejecutada, aceptación visual y hardware real. Aislar, registrar y limpiar recursos temporales incluso ante fallo. Los informes de Codex siguen el protocolo de cierre de AGENTS.

@@ -18,4 +18,6 @@ Los ADR técnicos existentes conservan su autoridad: [fundación](decisions/0001
 
 | D-010 | 2026-12-16 | Aprobada; implementación en revisión | B-024: servicio connectedDevice, propietario único de la sesión en proceso, desconexión desde app/notificación, reintento acotado y wake lock renovable durante sesión real. Sin reinicio automático del proceso ni almacenamiento. | [ADR 0003](decisions/0003-persistent-obd.md) |
 
+| D-011 | 2026-12-18 | Aprobada; adopción documental propuesta para integración | Adoptar Engineering Standards 1.3.0 en Cheeky Van App, sustituyendo la asignación de implementación GitHub a GESTIÓN: diseño y handoffs en GESTIÓN; implementación y validación local en EJECUCIÓN; commits/integración/publicación en VERSIONADO; DESPLIEGUE sin cambios. Aplicar restricciones de herramientas y ejecución programática, sin alterar código, versión ni la validación física obligatoria del vehículo. | [Publicación canónica](https://github.com/tacoviajero/engineering-standards/commit/76cf6be3a34686ee7ddd66e9fa9cbd36245ee36d); AGENTS.md; PROJECT.md |
+
 Fechas originales desconocidas se conservan como tales. Las decisiones nuevas de producto se registran por instrucción del propietario durante la reconciliación; no constituyen evidencia de ejecución.
