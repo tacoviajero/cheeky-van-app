@@ -7,7 +7,7 @@ Son obligatorias las políticas canónicas de [gobernanza](https://github.com/ta
 Todo handoff de GESTIÓN a EJECUCIÓN, VERSIONADO o DESPLIEGUE incluirá en restricciones, textualmente: No repetir validaciones cuya evidencia siga vigente ni ejecutar validaciones funcionales sin justificación técnica. Respeta siempre la Política obligatoria de esfuerzo y validación proporcional. No omitir controles obligatorios.
 
 - Antes de actuar, identificar rama/commit y consultar las secciones pertinentes de [AGENTS](AGENTS.md), [PROJECT](PROJECT.md), [validación](docs/validation.md), [decisiones](docs/DECISIONS.md), [backlog](docs/BACKLOG.md) y políticas aplicables. Verificar vigencia, reutilizar contexto comprobado, no releer ni duplicar sin necesidad. GitHub es la fuente de verdad; no sustituirla por conversaciones. Declarar fuentes ausentes y detener la parte afectada si falta una regla imprescindible.
-- GESTIÓN Y DESARROLLO (ChatGPT) diseña e implementa en GitHub dentro del alcance autorizado; delega implementación local sólo por limitación técnica y con alcance explícito. EJECUCIÓN (Codex) aplica referencias y pruebas prescritas; no corrige ni amplía unilateralmente. VERSIONADO integra/publica resultados aprobados; DESPLIEGUE prepara e instala paquetes autorizados. Los nombres reales constan en PROJECT.md.
+- GESTIÓN Y DESARROLLO (ChatGPT) analiza, diseña, decide, mantiene documentación autorizada mediante el conector directo de GitHub y prepara handoffs; no implementa código del producto. EJECUCIÓN (Codex) implementa localmente el alcance aprobado, valida en su workspace y reporta discrepancias sin ampliar el alcance. VERSIONADO (Codex) gestiona commits, integración y publicación autorizados; DESPLIEGUE prepara y verifica paquetes e instalaciones autorizados. Los nombres reales constan en PROJECT.md.
 - Publicación remota, integración en main, versión comercial, etiqueta, release, empaquetado y despliegue requieren sus autorizaciones aplicables; ninguna implica las demás. Preservar trabajo ajeno y no sincronizar a la fuerza.
 - Los handoffs identifican fuentes, revisión, alcance, comprobaciones, cierre y nombres exactos de chat y proyecto destinatarios.
 
@@ -21,12 +21,12 @@ Todo handoff de GESTIÓN a EJECUCIÓN, VERSIONADO o DESPLIEGUE incluirá en rest
 
 ## Implementación y calidad
 
-- Antes de editar, inspecciona la estructura, las convenciones, las instrucciones aplicables y el estado de Git. Preserva los cambios preexistentes.
+- Antes de implementar localmente, EJECUCIÓN inspecciona la estructura, las convenciones, las instrucciones aplicables y el estado de Git. Preserva los cambios preexistentes; la implementación no autoriza commit ni push.
 - Ajusta la planificación al tamaño del cambio. Para funcionalidades relevantes, identifica comportamiento, componentes afectados, errores, criterios de aceptación y verificaciones antes de implementar.
 - Mantén una arquitectura proporcional y responsabilidades claras. Registra decisiones importantes en `docs/DECISIONS.md`, enlazando los ADR técnicos de `docs/decisions/` y justifica dependencias importantes.
 - Define criterios verificables. Vincula requisitos con pruebas o verificaciones manuales; añade pruebas apropiadas para comportamiento nuevo, errores y regresiones.
 - Sigue los comandos de validación y las convenciones de Git de `CONTRIBUTING.md` y `README.md`.
-- Informa qué cambió, qué verificaste, los resultados reales y los pendientes relevantes. Distingue compilación, pruebas automatizadas, revisión visual y validación con hardware.
+- Informa qué cambió, qué verificaste, los resultados reales y los pendientes relevantes. Distingue revisión estática, compilación, pruebas automatizadas, revisión visual y validación física con el vehículo y adaptador OBD reales. CI y simulación no acreditan una lectura efectiva de Nessa.
 - Declara completa una tarea únicamente cuando satisfaga sus criterios obligatorios. Mantén `docs/validation.md` actualizado cuando cambie la evidencia del hito.
 
 ## Política global de esfuerzo y validación proporcional
@@ -37,13 +37,19 @@ La [política obligatoria compartida](https://github.com/tacoviajero/engineering
 - **Clasifica por impacto, no por número de archivos:** nivel 1 para cambios aislados y no críticos; nivel 2 para cambios funcionales que afecten componentes o integraciones; nivel 3 para seguridad/autenticación, migraciones, operaciones destructivas, concurrencia, arquitectura compartida o funcionalidades críticas.
 - **Valida según el riesgo:** nivel 1, comprobación puntual; nivel 2, pruebas específicas y de integraciones afectadas; nivel 3, pruebas relevantes de integración y regresión, ampliadas a la suite completa cuando el impacto o las reglas obligatorias lo exijan.
 - **Empieza por la verificación más específica** capaz de detectar el fallo. No repitas suites, compilaciones ni pruebas sobre un mismo estado sin justificación. No agregues pruebas ajenas al cambio ni transformes advertencias no relacionadas en tareas nuevas. Respeta siempre los controles obligatorios del repositorio y de CI; si son excesivos, propón revisarlos por separado, sin omitirlos.
-- **Limita la autonomía al alcance autorizado.** GESTIÓN puede corregir fallos causados por su trabajo y prescribir sólo la verificación invalidada. EJECUCIÓN reporta sin corregir salvo delegación expresa. Después de **dos intentos fallidos** sobre el mismo problema, detente y presenta el diagnóstico. Reporta fallos ajenos sin corregirlos; solicita autorización para refactorizaciones amplias, dependencias importantes o cambios arquitectónicos no aprobados.
+- **Limita la autonomía al alcance autorizado.** GESTIÓN diagnostica fallos, define correcciones focalizadas y las encarga a EJECUCIÓN; no modifica código del producto. EJECUCIÓN reporta discrepancias sin corregir ni ampliar pruebas salvo delegación expresa. Después de **dos intentos fallidos** sobre el mismo problema, detente y presenta el diagnóstico. Reporta fallos ajenos sin corregirlos; solicita autorización para refactorizaciones amplias, dependencias importantes o cambios arquitectónicos no aprobados.
 - **Reutiliza evidencia verificable** de pruebas previas sólo si código, dependencias y condiciones relevantes permanecen equivalentes y ninguna obligación exige repetirlas. Una afirmación no verificable de otro agente no basta.
 - **Limpieza:** registrar y aislar recursos temporales de pruebas; garantizar su limpieza incluso ante fallos o interrupciones, verificar pertenencia antes de borrar y reportar fallos de limpieza.
 - **Detente** cuando se cumplan los criterios de aceptación y las verificaciones necesarias, o cuando exista un bloqueo o decisión no autorizada. No busques más problemas por costumbre.
 - **Al cerrar**, aplica el protocolo de comunicación de este archivo.
 
 `docs/validation.md` registra evidencia específica del proyecto y sus hitos; preserva esa evidencia histórica. Esta sección aplica la política global sin sustituir sus normas técnicas particulares. Las actualizaciones futuras de la política canónica **no se sincronizan automáticamente**: revisa su impacto y actualiza estas instrucciones de forma explícita. Requisitos de seguridad, CI e instrucciones de mayor prioridad siguen siendo obligatorios.
+
+## Herramientas, ejecución y protección del entorno
+
+- GESTIÓN accede a GitHub y a Google Drive/Docs sólo mediante sus conectores directos. No utiliza Codex Cloud, ChatGPT Work, agentes remotos ni entornos de ejecución para consultar o modificar repositorios. Ante una operación imposible con el conector autorizado, informa del bloqueo y detiene esa intervención; una excepción exige autorización expresa del propietario. Utilizar Instant cuando esté disponible, sin elevar el razonamiento sin autorización.
+- EJECUCIÓN prioriza terminal, APIs y medios programáticos locales. Para verificaciones automatizadas de navegador, usar Playwright headless o equivalente; navegación gráfica aislada sólo si el control requiere inspección visual. No controlar escritorio, ratón, teclado ni ventanas externas del propietario sin autorización expresa y específica. Preservar sus sesiones y aplicaciones. Si el medio autorizado no basta, detenerse e informar, sin alternativas automáticas.
+- Para Android, preferir Gradle, pruebas automatizadas y ADB sobre interacción manual con la interfaz; la observación visual, instalación y comprobación física en Nessa requieren el acceso y las autorizaciones aplicables. No equiparar una captura o un emulador con el vehículo real.
 
 ## Seguridad de la app
 
