@@ -10,7 +10,7 @@ Los requisitos aprobados no constituyen autorización automática de implementac
 
 ## Engineering Standards
 
-[Engineering Standards adoptado — 1.2.1](https://github.com/tacoviajero/engineering-standards/commit/9e67de499ba8fce98f1625c9e76fa67392223726) (integrado en PR #16; disponibilidad local verificada en R9.2 sobre 581cd2ec240470ea388168779508cee0a0b9c416).
+[Engineering Standards 1.3.0 — propuesta de adopción documental](https://github.com/tacoviajero/engineering-standards/commit/76cf6be3a34686ee7ddd66e9fa9cbd36245ee36d). La referencia vigente en `main` antes de integrar esta propuesta es 1.2.1 (PR #16). La adopción 1.3.0 sólo será oficial para el proyecto cuando VERSIONADO integre esta propuesta con autorización; no cambia la versión comercial 0.1.0.
 
 Fuentes obligatorias: [AGENTS](AGENTS.md), este documento, [validación](docs/validation.md), [decisiones](docs/DECISIONS.md) y [backlog](docs/BACKLOG.md).
 
@@ -19,11 +19,12 @@ Fuentes obligatorias: [AGENTS](AGENTS.md), este documento, [validación](docs/va
 - Todas las sesiones deben aplicar las [políticas obligatorias](AGENTS.md).
 - Plataforma exclusiva: Android nativo.
 - Destino de uso: estéreo Android del coche, tipo tablet instalada en el tablero; orientación única horizontal y cinco tabs inferiores. El Xiaomi es un dispositivo provisional de pruebas. Resolución del estéreo pendiente de conocer.
-- GESTIÓN Y DESARROLLO: chat «Gestion de cheeky van app», proyecto «Van-Nessa», ChatGPT.
+- GESTIÓN Y DESARROLLO: chat «Gestión de Cheeky Van App 2», proyecto «Van-Nessa», ChatGPT.
 - EJECUCIÓN: chat «Ejecución», proyecto «Cheeky Van App», Codex.
 - VERSIONADO: chat «Control de versiones», proyecto «Cheeky Van App», Codex.
 - DESPLIEGUE: chat «Despliegue», proyecto «Cheeky Van App», Codex.
-- Responsabilidades, autorizaciones y comunicación de cierre: [AGENTS](AGENTS.md).
+- GESTIÓN analiza, diseña, toma decisiones técnicas dentro del alcance aprobado y prepara handoffs; no implementa código. EJECUCIÓN implementa y valida localmente; VERSIONADO gestiona commits, integración y publicación; DESPLIEGUE conserva la preparación, verificación e instalación de paquetes autorizados.
+- Responsabilidades, autorizaciones independientes, restricciones de herramientas y comunicación de cierre: [AGENTS](AGENTS.md) y política canónica de gobernanza.
 - Cada entrega identifica la revisión del código y sus verificaciones para coordinar los chats.
 
 ## Versionado y formatos
